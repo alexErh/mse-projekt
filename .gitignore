@@ -18,10 +18,6 @@ captures/
 .idea/
 .kotlin/
 
-# --- Supabase ---
-supabase/.branches/
-supabase/.temp/
-
 # --- LaTeX ---
 *.aux
 *.bbl
