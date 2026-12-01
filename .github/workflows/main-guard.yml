@@ -1,0 +1,21 @@
+name: Main Guard
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  nur-develop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Quell-Branch prüfen
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ]; then
+            echo "::error::Pull Requests nach main sind nur von develop erlaubt (Quelle: $HEAD_REF)."
+            exit 1
+          fi
