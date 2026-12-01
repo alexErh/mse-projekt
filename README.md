@@ -42,6 +42,8 @@ git checkout -b feature/19-kamera
 
 Änderungen werden über einen Pull Request nach `develop` integriert und erst nach grüner CI gemergt. Ein Release erfolgt per Pull Request von `develop` nach `main`; Pull Requests nach `main` sind nur von `develop` erlaubt (geprüft durch `.github/workflows/main-guard.yml`).
 
+Abhängigkeiten zwischen Issues stehen als „Blocked by“ unter „Relationships“. Ein Issue darf beginnen, sobald alle Issues, von denen es abhängt, nach `develop` gemergt sind (Board-Spalte „Merged“). Die Markierung „Blocked“ bei GitHub verschwindet erst, wenn die Issues mit dem Release geschlossen werden.
+
 Befehle im Detail: [`android/README.md`](android/README.md#git-workflow).
 
 ## Continuous Integration
