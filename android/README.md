@@ -19,6 +19,20 @@ Vor einem Commit sollten die folgenden Prüfungen lokal erfolgreich durchlaufen:
 ./gradlew lint
 ```
 
+### Architektur und Namenskonventionen
+
+Die Android-App folgt einer dreischichtigen Architektur mit MVVM:
+
+- `ui`: Jetpack-Compose-Oberflächen, ViewModels und UI-Zustände.
+- `domain`: Fachlogik, Use Cases und Repository-Schnittstellen.
+- `data`: Datenquellen und Repository-Implementierungen (z. B. Room).
+
+`MainActivity` dient als Einstiegspunkt. Die Klassen `HomeScreen`, `HomeViewModel` und `HomeUiState` bilden eine einfache Beispielimplementierung.
+
+**Namenskonventionen:** Klassen verwenden `PascalCase`, Funktionen und Eigenschaften `camelCase`, Packages Kleinbuchstaben. Screens enden auf `Screen`, ViewModels auf `ViewModel`, UI-Zustände auf `UiState` und Unit-Tests auf `Test`.
+
+Sichtbare UI-Texte werden auf Deutsch in `res/values/strings.xml` definiert und über `stringResource()` eingebunden. Die projektspezifische Lint-Regel `ComposeHardcodedText` warnt bei direkten String-Literalen in `Text()`-Aufrufen.
+
 ## Git-Workflow
 
 Die Entwicklung erfolgt in separaten Branches, die von `develop` abzweigen. Branch-Namen enthalten die Issue-Nummer. Weder auf `develop` noch auf `main` wird direkt entwickelt.
