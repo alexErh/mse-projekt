@@ -1,3 +1,7 @@
 <resources>
-    <string name="app_name">Skin Sentry</string>
+    <string name="app_name">SkinSentry</string>
+    <string name="home_description">Behalte deine Hautstellen im Blick.</string>
+    <string name="home_start_check">Hautstelle prüfen</string>
+    <string name="home_loading">Wird geladen…</string>
+    <string name="home_title">Willkommen bei SkinSentry</string>
 </resources>
