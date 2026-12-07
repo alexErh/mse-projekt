@@ -20,7 +20,8 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             SkinSentryTheme {
-                HomeScreen()
+                // Navigation zum Prüfablauf folgt in #11.
+                HomeScreen(onStartCheck = {})
             }
         }
     }
