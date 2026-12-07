@@ -1,6 +1,7 @@
 package de.thm.mse.wise2627.skinsentry.ui.navigation
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -13,6 +14,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.ui.theme.SkinSentryTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -104,15 +106,45 @@ class AppNavHostTest {
         }
     }
 
-    @Test
-    fun doubleTapOpensCheckOnlyOnce() {
+    private inline fun <reified T : Any> countOnBackStack(): Int {
+        var n = 0
+        composeRule.runOnUiThread {
+            n = navController.currentBackStack.value.count { it.destination.hasRoute<T>() }
+        }
+        return n
+    }
+
+    /** Zwei Klicks, bevor die Oberfläche neu aufgebaut wird (Doppeltipp). */
+    private fun doubleTap(node: SemanticsNodeInteraction) {
         composeRule.mainClock.autoAdvance = false
-        val button = composeRule.onNodeWithText(str(R.string.home_start_check))
-        button.performClick()
-        button.performClick()
+        node.performClick()
+        node.performClick()
         composeRule.mainClock.autoAdvance = true
         composeRule.waitForIdle()
-        back()
+    }
+
+    @Test
+    fun doubleTapOpensCheckOnlyOnce() {
+        doubleTap(composeRule.onNodeWithText(str(R.string.home_start_check)))
+        assertEquals(1, countOnBackStack<CheckGraph>())
+        assertEquals(1, countOnBackStack<CheckEligibility>())
+    }
+
+    @Test
+    fun doubleTapNextAddsStepOnlyOnce() {
+        composeRule.onNodeWithText(str(R.string.home_start_check)).performClick()
+        composeRule.waitForIdle()
+        doubleTap(composeRule.onNodeWithText(str(R.string.action_next)))
+        assertEquals(1, countOnBackStack<CheckCamera>())
+        assertEquals(0, countOnBackStack<CheckResult>())
+    }
+
+    @Test
+    fun doubleTapBackArrowKeepsHome() {
+        composeRule.onNodeWithText(str(R.string.home_start_check)).performClick()
+        composeRule.waitForIdle()
+        doubleTap(composeRule.onNodeWithContentDescription(str(R.string.action_back)))
+        assertEquals(1, countOnBackStack<Home>())
         composeRule.onNodeWithText(str(R.string.home_title)).assertIsDisplayed()
     }
 
