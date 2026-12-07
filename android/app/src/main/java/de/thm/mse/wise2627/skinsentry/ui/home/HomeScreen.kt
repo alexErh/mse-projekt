@@ -39,7 +39,7 @@ private val VerticalPadding = 24.dp
 
 /**
  * Startseite (M1): statisch, ohne Laden/Fehler. [onStartCheck] startet den Prüfablauf
- * (Navigation folgt in #11).
+ * (Navigation in AppNavHost).
  */
 @Composable
 fun HomeScreen(
