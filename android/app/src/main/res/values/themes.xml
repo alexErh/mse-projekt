@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.SkinSentry" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.SkinSentry" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Hintergrundfarbe des Compose-Themes, kein weißer Blitz beim Start -->
+        <item name="android:windowBackground">#F7F9F8</item>
+    </style>
 </resources>
