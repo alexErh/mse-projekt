@@ -6,7 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import de.thm.mse.wise2627.skinsentry.ui.home.HomeScreen
+import de.thm.mse.wise2627.skinsentry.ui.navigation.AppNavHost
 import de.thm.mse.wise2627.skinsentry.ui.theme.SkinSentryTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,8 +20,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             SkinSentryTheme {
-                // Navigation zum Prüfablauf folgt in #11.
-                HomeScreen(onStartCheck = {})
+                AppNavHost()
             }
         }
     }
