@@ -13,6 +13,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import de.thm.mse.wise2627.skinsentry.R
+import de.thm.mse.wise2627.skinsentry.domain.EligibilityRules
+import de.thm.mse.wise2627.skinsentry.ui.check.AgeStep
+import de.thm.mse.wise2627.skinsentry.ui.check.RegionStep
+import de.thm.mse.wise2627.skinsentry.ui.check.SkinAreaStep
+import de.thm.mse.wise2627.skinsentry.ui.check.SkinTypeStep
 import de.thm.mse.wise2627.skinsentry.ui.home.HomeScreen
 import de.thm.mse.wise2627.skinsentry.ui.placeholder.PlaceholderScreen
 
@@ -53,13 +58,70 @@ fun AppNavHost(
                 },
             )
         }
-        navigation<CheckGraph>(startDestination = CheckEligibility) {
-            composable<CheckEligibility> { entry ->
-                PlaceholderScreen(
-                    title = stringResource(R.string.check_eligibility_title),
+        navigation<CheckGraph>(startDestination = CheckRegion) {
+            composable<CheckRegion> { entry ->
+                RegionStep(
+                    viewModel = checkFlowViewModel(navController, entry),
                     onBack = { entry.ifResumed { navController.popBackStack() } },
-                    actionLabel = stringResource(R.string.action_next),
-                    onAction = { entry.ifResumed { navController.navigate(CheckCamera) } },
+                    onNext = { entry.ifResumed { navController.navigate(CheckAge) } },
+                )
+            }
+            composable<CheckAge> { entry ->
+                val viewModel = checkFlowViewModel(navController, entry)
+                AgeStep(
+                    viewModel = viewModel,
+                    onBack = { entry.ifResumed { navController.popBackStack() } },
+                    onNext = {
+                        entry.ifResumed {
+                            val reason = viewModel.age.value?.let(EligibilityRules::ageReason)
+                            navController.navigate(
+                                if (reason == null) CheckSkinType else CheckExcluded(reason),
+                            )
+                        }
+                    },
+                )
+            }
+            composable<CheckSkinType> { entry ->
+                val viewModel = checkFlowViewModel(navController, entry)
+                SkinTypeStep(
+                    viewModel = viewModel,
+                    onBack = { entry.ifResumed { navController.popBackStack() } },
+                    onNext = {
+                        entry.ifResumed {
+                            val reason = viewModel.skinType.value?.let(EligibilityRules::skinTypeReason)
+                            navController.navigate(
+                                if (reason == null) CheckSkinArea else CheckExcluded(reason),
+                            )
+                        }
+                    },
+                )
+            }
+            composable<CheckSkinArea> { entry ->
+                val viewModel = checkFlowViewModel(navController, entry)
+                SkinAreaStep(
+                    viewModel = viewModel,
+                    onBack = { entry.ifResumed { navController.popBackStack() } },
+                    onNext = {
+                        entry.ifResumed {
+                            val reason = viewModel.skinArea.value?.let(EligibilityRules::skinAreaReason)
+                            navController.navigate(
+                                if (reason == null) CheckCamera else CheckExcluded(reason),
+                            )
+                        }
+                    },
+                )
+            }
+            composable<CheckExcluded> { entry ->
+                // Der Grund (entry.toRoute<CheckExcluded>().reason) steht für #17 bereit.
+                PlaceholderScreen(
+                    title = stringResource(R.string.check_excluded_title),
+                    onBack = { entry.ifResumed { navController.popBackStack() } },
+                    actionLabel = stringResource(R.string.action_back_home),
+                    onAction = {
+                        entry.ifResumed {
+                            navController.popBackStack(route = CheckGraph, inclusive = true)
+                        }
+                    },
                 )
             }
             composable<CheckCamera> { entry ->

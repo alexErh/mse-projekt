@@ -4,6 +4,8 @@
     <string name="home_subtitle">Wie geht es deiner Haut heute?</string>
     <string name="home_start_check">Hautstelle prüfen</string>
     <string name="check_eligibility_title">Eignung prüfen</string>
+    <string name="check_region_title">Körperstelle wählen</string>
+    <string name="check_excluded_title">Ärztliche Abklärung</string>
     <string name="check_camera_title">Foto aufnehmen</string>
     <string name="check_result_title">Ergebnis</string>
     <string name="skin_spots_title">Meine Hautstellen</string>
@@ -11,4 +13,58 @@
     <string name="action_next">Weiter</string>
     <string name="action_done">Fertig</string>
     <string name="action_back">Zurück</string>
+    <string name="action_back_home">Zurück zur Startseite</string>
+
+    <string name="step_region">Schritt 1 von 4 · Körperstelle</string>
+    <string name="step_eligibility">Schritt 2 von 4 · Eignung</string>
+    <string name="step_eligibility_sub">Eignung · %1$d von 3</string>
+    <string name="step_eligibility_a11y">Schritt 2 von 4 · Eignung, %1$d von 3</string>
+    <string name="eligibility_info_card">Dein Foto wird auf diesem Gerät verarbeitet und nur lokal in der App gespeichert.</string>
+    <string name="eligibility_footer">Diese Prüfung ist keine ärztliche Diagnose.</string>
+
+    <string name="region_question">Wo ist die Stelle?</string>
+    <string name="region_explanation">Wähle die Körperregion aus der Liste.</string>
+    <string name="region_head_face">Kopf und Gesicht</string>
+    <string name="region_neck">Hals</string>
+    <string name="region_chest">Brust</string>
+    <string name="region_abdomen">Bauch</string>
+    <string name="region_upper_back">Oberer Rücken</string>
+    <string name="region_lower_back">Unterer Rücken</string>
+    <string name="region_buttocks">Gesäß</string>
+    <string name="region_left_upper_arm">Linker Oberarm</string>
+    <string name="region_right_upper_arm">Rechter Oberarm</string>
+    <string name="region_left_forearm">Linker Unterarm</string>
+    <string name="region_right_forearm">Rechter Unterarm</string>
+    <string name="region_left_hand">Linke Hand</string>
+    <string name="region_right_hand">Rechte Hand</string>
+    <string name="region_left_thigh">Linker Oberschenkel</string>
+    <string name="region_right_thigh">Rechter Oberschenkel</string>
+    <string name="region_left_lower_leg">Linker Unterschenkel</string>
+    <string name="region_right_lower_leg">Rechter Unterschenkel</string>
+    <string name="region_left_foot">Linker Fuß</string>
+    <string name="region_right_foot">Rechter Fuß</string>
+
+    <string name="age_question">Wie alt bist du?</string>
+    <string name="age_explanation">Die Einschätzung ist nur für Erwachsene gedacht.</string>
+    <string name="age_adult">18 oder älter</string>
+    <string name="age_under_18">Unter 18</string>
+
+    <string name="skin_type_question">Welcher Hauttyp passt zu dir?</string>
+    <string name="skin_type_explanation">Wähle den Hautton, der am ehesten passt. Wenn du unsicher bist, frag eine Ärztin oder einen Arzt.</string>
+    <string name="skin_type_1">I · Sehr hell</string>
+    <string name="skin_type_2">II · Hell</string>
+    <string name="skin_type_3">III · Mittel</string>
+    <string name="skin_type_4">IV · Oliv</string>
+    <string name="skin_type_5">V · Braun</string>
+    <string name="skin_type_6">VI · Dunkelbraun</string>
+    <string name="skin_type_unsupported">Wird nicht unterstützt</string>
+
+    <string name="skin_area_question">Ist die Stelle auf normaler, gut sichtbarer Haut?</string>
+    <string name="skin_area_explanation">Die Einschätzung funktioniert nur auf normaler Haut.</string>
+    <string name="skin_area_normal">Ja, normale, gut sichtbare Haut</string>
+    <string name="skin_area_mucosa">Nein, Schleimhaut (z. B. Mund oder Genitalbereich)</string>
+    <string name="skin_area_nail">Nein, Nagel</string>
+    <string name="skin_area_open_wound">Nein, offene Wunde</string>
+    <string name="skin_area_covered">Nein, von Haaren oder einem Tattoo verdeckt</string>
+    <string name="skin_area_footer">Neue, veränderte, blutende oder schmerzende Stellen gehören ärztlich abgeklärt – unabhängig vom Ergebnis.</string>
 </resources>
