@@ -1,6 +1,8 @@
 package de.thm.mse.wise2627.skinsentry.ui.navigation
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -22,18 +24,33 @@ class RotationTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private fun str(id: Int) = context.getString(id)
 
+
     @Test
-    fun recreateKeepsRouteAndBackStack() {
+    fun recreateKeepsRouteSelectionAndBackStack() {
         composeRule.onNodeWithText(str(R.string.home_start_check)).performClick()
+        composeRule.onNodeWithText(str(R.string.region_chest)).performScrollTo().performClick()
         composeRule.onNodeWithText(str(R.string.action_next)).performClick()
-        composeRule.onNodeWithText(str(R.string.check_camera_title)).assertIsDisplayed()
+        composeRule.onNodeWithText(str(R.string.age_adult)).performClick()
+        composeRule.onNodeWithText(str(R.string.age_adult)).assertIsSelected()
 
         composeRule.activityRule.scenario.recreate()
 
-        composeRule.onNodeWithText(str(R.string.check_camera_title)).assertIsDisplayed()
+        composeRule.onNodeWithText(str(R.string.age_question)).assertIsDisplayed()
+        composeRule.onNodeWithText(str(R.string.age_adult)).assertIsSelected()
         composeRule.runOnUiThread {
             composeRule.activity.onBackPressedDispatcher.onBackPressed()
         }
-        composeRule.onNodeWithText(str(R.string.check_eligibility_title)).assertIsDisplayed()
+        composeRule.onNodeWithText(str(R.string.region_question)).assertIsDisplayed()
+        composeRule.onNodeWithText(str(R.string.region_chest)).assertIsSelected()
+    }
+
+    @Test
+    fun recreateKeepsScrollPositionOfRegionList() {
+        composeRule.onNodeWithText(str(R.string.home_start_check)).performClick()
+        composeRule.onNodeWithText(str(R.string.region_right_foot)).performScrollTo()
+
+        composeRule.activityRule.scenario.recreate()
+
+        composeRule.onNodeWithText(str(R.string.region_right_foot)).assertIsDisplayed()
     }
 }
