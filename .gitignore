@@ -37,3 +37,10 @@ captures/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# --- KI ---
+/ki/data/
+/ki/runs/
+/ki/**/.venv/
+/ki/**/.ipynb_checkpoints/
+/ki/**/__pycache__/
