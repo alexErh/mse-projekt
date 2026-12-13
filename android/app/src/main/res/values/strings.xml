@@ -12,7 +12,6 @@
     <string name="action_done">Fertig</string>
     <string name="action_back">Zurück</string>
 
-
     <!-- Kamera -->
     <string name="camera_permission_title">Kameraberechtigung erforderlich</string>
     <string name="camera_permission_explanation">SkinSentry benötigt Zugriff auf die Kamera, um deine Hautstelle zu fotografieren.</string>
@@ -35,4 +34,31 @@
 
     <!-- Qualitätsprüfung -->
     <string name="check_quality_title">Fotoqualität prüfen</string>
+    <string name="quality_check_loading">Die Fotoqualität wird geprüft …</string>
+    <string name="quality_check_success_title">Fotoqualität ausreichend</string>
+    <string name="quality_check_success_description">Dein Foto hat die Qualitätsprüfung bestanden.</string>
+    <string name="quality_check_blurry_title">Das Foto ist unscharf</string>
+    <string name="quality_check_blurry_description">Halte das Gerät ruhig und achte darauf, dass die Hautstelle scharf abgebildet ist.</string>
+    <string name="quality_check_dark_title">Das Foto ist zu dunkel</string>
+    <string name="quality_check_dark_description">Sorge für eine bessere und gleichmäßige Beleuchtung.</string>
+    <string name="quality_check_bright_title">Das Foto ist zu hell</string>
+    <string name="quality_check_bright_description">Vermeide direktes Licht und starke Reflexionen auf der Haut.</string>
+    <string name="quality_check_error_title">Foto konnte nicht geprüft werden</string>
+    <string name="quality_check_error_description">Bitte nimm ein neues Foto auf.</string>
+    <string name="quality_check_retry">Erneut versuchen</string>
+
+    <!-- Screening -->
+    <string name="screening_title">Foto wird geprüft</string>
+    <string name="screening_headline">Wir schauen genauer hin</string>
+    <string name="screening_description">Bitte lass die App geöffnet. Dies dauert normalerweise nur wenige Augenblicke.</string>
+
+    <!-- Screening-Schritte -->
+    <string name="screening_quality_pending">Schärfe und Belichtung prüfen</string>
+    <string name="screening_quality_checked">Schärfe und Belichtung geprüft</string>
+    <string name="screening_features">Sichtbare Merkmale prüfen</string>
+    <string name="screening_guidance">Empfehlung vorbereiten</string>
+
+    <!-- Hinweise -->
+    <string name="screening_privacy">Dein Foto wird lokal auf deinem Gerät verarbeitet.</string>
+    <string name="screening_disclaimer">Diese Prüfung ist keine medizinische Diagnose. Sie kann Hautkrebs nicht ausschließen. Hole bei neuen, sich verändernden, blutenden oder schmerzhaften Hautstellen ärztlichen Rat ein.</string>
 </resources>

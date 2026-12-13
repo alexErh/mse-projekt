@@ -12,6 +12,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckScreen
 import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.ui.camera.CameraScreen
 import de.thm.mse.wise2627.skinsentry.ui.home.HomeScreen
@@ -86,11 +89,19 @@ fun AppNavHost(
                 )
             }
             composable<CheckQuality> { entry ->
-                PlaceholderScreen(
-                    title = stringResource(R.string.check_quality_title),
-                    onBack = {
+                val checkFlowViewModel = checkFlowViewModel(navController, entry)
+                val capturedPhoto by checkFlowViewModel.capturedPhoto.collectAsState()
+
+                QualityCheckScreen(
+                    photoFile = capturedPhoto,
+                    onRetry = {
                         entry.ifResumed {
                             navController.popBackStack()
+                        }
+                    },
+                    onContinue = {
+                        entry.ifResumed {
+                            navController.navigate(CheckResult)
                         }
                     },
                 )
