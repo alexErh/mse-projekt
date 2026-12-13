@@ -13,6 +13,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import de.thm.mse.wise2627.skinsentry.R
+import de.thm.mse.wise2627.skinsentry.ui.camera.CameraScreen
 import de.thm.mse.wise2627.skinsentry.ui.home.HomeScreen
 import de.thm.mse.wise2627.skinsentry.ui.placeholder.PlaceholderScreen
 
@@ -63,11 +64,12 @@ fun AppNavHost(
                 )
             }
             composable<CheckCamera> { entry ->
-                PlaceholderScreen(
-                    title = stringResource(R.string.check_camera_title),
-                    onBack = { entry.ifResumed { navController.popBackStack() } },
-                    actionLabel = stringResource(R.string.action_next),
-                    onAction = { entry.ifResumed { navController.navigate(CheckResult) } },
+                CameraScreen(
+                    onBack = {
+                        entry.ifResumed {
+                            navController.popBackStack()
+                        }
+                    },
                 )
             }
             composable<CheckResult> { entry ->

@@ -11,4 +11,15 @@
     <string name="action_next">Weiter</string>
     <string name="action_done">Fertig</string>
     <string name="action_back">Zurück</string>
+
+
+    <!-- Kamera -->
+    <string name="camera_permission_title">Kameraberechtigung erforderlich</string>
+    <string name="camera_permission_explanation">SkinSentry benötigt Zugriff auf die Kamera, um deine Hautstelle zu fotografieren.</string>
+    <string name="camera_permission_request">Kamerazugriff erlauben</string>
+    <string name="camera_permission_denied">Der Kamerazugriff wurde nicht erlaubt. Du kannst die Berechtigung in den App-Einstellungen erteilen.</string>
+    <string name="camera_open_settings">App-Einstellungen öffnen</string>
+    <string name="camera_unavailable">Auf diesem Gerät ist keine geeignete Kamera verfügbar.</string>
+    <string name="camera_capture">Foto aufnehmen</string>
+    <string name="camera_capture_error">Das Foto konnte nicht aufgenommen werden. Bitte versuche es erneut.</string>
 </resources>
