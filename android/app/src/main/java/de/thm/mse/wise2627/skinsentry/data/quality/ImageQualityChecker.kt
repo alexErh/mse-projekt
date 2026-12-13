@@ -2,6 +2,7 @@ package de.thm.mse.wise2627.skinsentry.data.quality
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.util.Log
 import de.thm.mse.wise2627.skinsentry.domain.quality.ImageQualityAnalyzer
 import de.thm.mse.wise2627.skinsentry.domain.quality.ImageQualityResult
 import java.io.File
@@ -26,6 +27,17 @@ object ImageQualityChecker {
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
             throw IOException("Ungültige Bilddatei")
         }
+
+        val megapixels =
+            bounds.outWidth.toLong() * bounds.outHeight / 1_000_000.0
+
+        Log.i(
+            "SkinSentryQualityTiming",
+            "IMAGE_SIZE id=${file.name} " +
+                    "width=${bounds.outWidth} " +
+                    "height=${bounds.outHeight} " +
+                    "megapixels=$megapixels",
+        )
 
         val longestSide = maxOf(
             bounds.outWidth,

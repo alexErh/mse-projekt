@@ -2,6 +2,9 @@ package de.thm.mse.wise2627.skinsentry.ui.quality
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.SystemClock
+import android.util.Log
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -68,6 +71,27 @@ fun QualityCheckScreen(
 
     LaunchedEffect(photoFile, qualityViewModel) {
         qualityViewModel.checkPhoto(photoFile)
+    }
+
+    LaunchedEffect(photoFile, uiState) {
+        val result = when (val state = uiState) {
+            QualityCheckUiState.Loading -> null
+            is QualityCheckUiState.Checked -> state.result.name
+            QualityCheckUiState.Error -> "ERROR"
+        }
+
+        if (photoFile != null && result != null) {
+            withFrameNanos { }
+            withFrameNanos { }
+
+            val resultDisplayedAt = SystemClock.elapsedRealtime()
+
+            Log.i(
+                "SkinSentryQualityTiming",
+                "QUALITY_RESULT id=${photoFile.name} " +
+                        "elapsedMs=$resultDisplayedAt result=$result",
+            )
+        }
     }
 
     val accepted =

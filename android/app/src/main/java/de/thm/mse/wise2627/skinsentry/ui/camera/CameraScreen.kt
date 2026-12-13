@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
+import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -302,11 +303,18 @@ fun CameraScreen(
                             enabled = cameraReady && !isCapturing,
                             onClick = {
                                 if (!isCapturing) {
+                                    val captureStartedAt = SystemClock.elapsedRealtime()
+
                                     isCapturing = true
 
                                     val photoFile = File(
                                         context.cacheDir,
                                         "skinsentry_${UUID.randomUUID()}.jpg",
+                                    )
+
+                                    Log.i(
+                                        "SkinSentryQualityTiming",
+                                        "CAPTURE_START id=${photoFile.name} elapsedMs=$captureStartedAt",
                                     )
 
                                     val outputOptions =
@@ -324,6 +332,7 @@ fun CameraScreen(
                                                     output: ImageCapture.OutputFileResults,
                                                 ) {
                                                     isCapturing = false
+                                                    val captureFinishedAt = SystemClock.elapsedRealtime()
 
                                                     Log.d(
                                                         "SkinSentryCamera",
