@@ -4,7 +4,7 @@ package de.thm.mse.wise2627.skinsentry.ui.camera
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
+import androidx.core.net.toUri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,7 +64,7 @@ import de.thm.mse.wise2627.skinsentry.R
 @Composable
 fun CameraScreen(
     onBack: () -> Unit,
-    onPhotoCaptured: (File) -> Unit = {},
+    onPhotoCaptured: (File) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -159,7 +159,7 @@ fun CameraScreen(
                         onClick = {
                             val intent = Intent(
                                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                                Uri.parse("package:${context.packageName}"),
+                                "package:${context.packageName}".toUri(),
                             )
                             context.startActivity(intent)
                         },

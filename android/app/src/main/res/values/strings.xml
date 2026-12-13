@@ -22,4 +22,7 @@
     <string name="camera_unavailable">Auf diesem Gerät ist keine geeignete Kamera verfügbar.</string>
     <string name="camera_capture">Foto aufnehmen</string>
     <string name="camera_capture_error">Das Foto konnte nicht aufgenommen werden. Bitte versuche es erneut.</string>
+
+    <!-- Qualitätsprüfung -->
+    <string name="check_quality_title">Fotoqualität prüfen</string>
 </resources>

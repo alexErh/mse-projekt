@@ -64,7 +64,30 @@ fun AppNavHost(
                 )
             }
             composable<CheckCamera> { entry ->
+                val checkFlowViewModel = checkFlowViewModel(navController, entry)
+
                 CameraScreen(
+                    onBack = {
+                        entry.ifResumed {
+                            navController.popBackStack()
+                        }
+                    },
+                    onPhotoCaptured = { photoFile ->
+                        if (
+                            navController.currentBackStackEntry == entry &&
+                            entry.lifecycle.currentState == Lifecycle.State.RESUMED
+                        ) {
+                            checkFlowViewModel.setCapturedPhoto(photoFile)
+                            navController.navigate(CheckQuality)
+                        } else {
+                            photoFile.delete()
+                        }
+                    },
+                )
+            }
+            composable<CheckQuality> { entry ->
+                PlaceholderScreen(
+                    title = stringResource(R.string.check_quality_title),
                     onBack = {
                         entry.ifResumed {
                             navController.popBackStack()
