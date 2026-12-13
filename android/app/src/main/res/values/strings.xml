@@ -23,6 +23,16 @@
     <string name="camera_capture">Foto aufnehmen</string>
     <string name="camera_capture_error">Das Foto konnte nicht aufgenommen werden. Bitte versuche es erneut.</string>
 
+    <!-- Kamerahinweise -->
+    <string name="camera_capture_hint">Zum Aufnehmen den Auslöser antippen</string>
+    <string name="camera_positioning_guide">Der Kreis dient nur als Positionierungshilfe</string>
+    <string name="camera_instruction">Halte das Gerät ruhig und achte auf eine gleichmäßige Beleuchtung. Tippe auf den Auslöser, um ein Foto aufzunehmen.</string>
+
+    <!-- Kamerasteuerung -->
+    <string name="camera_flash_on">Blitz einschalten</string>
+    <string name="camera_flash_off">Blitz ausschalten</string>
+    <string name="camera_switch">Kamera wechseln</string>
+
     <!-- Qualitätsprüfung -->
     <string name="check_quality_title">Fotoqualität prüfen</string>
 </resources>
