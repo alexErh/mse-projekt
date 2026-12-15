@@ -34,6 +34,9 @@ data class CheckExcluded(val reason: ExclusionReason)
 data object CheckCamera
 
 @Serializable
+data object CheckQuality
+
+@Serializable
 data object CheckResult
 
 /** Nur als Route vorhanden; Einstieg über die Oberfläche folgt mit #23 bzw. M3. */

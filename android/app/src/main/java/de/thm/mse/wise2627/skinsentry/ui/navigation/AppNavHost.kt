@@ -12,8 +12,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckScreen
 import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.domain.EligibilityRules
+import de.thm.mse.wise2627.skinsentry.ui.camera.CameraScreen
 import de.thm.mse.wise2627.skinsentry.ui.check.AgeStep
 import de.thm.mse.wise2627.skinsentry.ui.check.RegionStep
 import de.thm.mse.wise2627.skinsentry.ui.check.SkinAreaStep
@@ -125,11 +129,43 @@ fun AppNavHost(
                 )
             }
             composable<CheckCamera> { entry ->
-                PlaceholderScreen(
-                    title = stringResource(R.string.check_camera_title),
-                    onBack = { entry.ifResumed { navController.popBackStack() } },
-                    actionLabel = stringResource(R.string.action_next),
-                    onAction = { entry.ifResumed { navController.navigate(CheckResult) } },
+                val checkFlowViewModel = checkFlowViewModel(navController, entry)
+
+                CameraScreen(
+                    onBack = {
+                        entry.ifResumed {
+                            navController.popBackStack()
+                        }
+                    },
+                    onPhotoCaptured = { photoFile ->
+                        if (
+                            navController.currentBackStackEntry == entry &&
+                            entry.lifecycle.currentState == Lifecycle.State.RESUMED
+                        ) {
+                            checkFlowViewModel.setCapturedPhoto(photoFile)
+                            navController.navigate(CheckQuality)
+                        } else {
+                            photoFile.delete()
+                        }
+                    },
+                )
+            }
+            composable<CheckQuality> { entry ->
+                val checkFlowViewModel = checkFlowViewModel(navController, entry)
+                val capturedPhoto by checkFlowViewModel.capturedPhoto.collectAsState()
+
+                QualityCheckScreen(
+                    photoFile = capturedPhoto,
+                    onRetry = {
+                        entry.ifResumed {
+                            navController.popBackStack()
+                        }
+                    },
+                    onContinue = {
+                        entry.ifResumed {
+                            navController.navigate(CheckResult)
+                        }
+                    },
                 )
             }
             composable<CheckResult> { entry ->

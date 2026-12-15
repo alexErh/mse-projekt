@@ -101,7 +101,7 @@ class AppNavHostTest {
     }
 
     @Test
-    fun checkFlowRunsRegionAgeSkinTypeSkinAreaCameraResult() {
+    fun suitableInputRunsRegionAgeSkinTypeSkinAreaCamera() {
         startCheck()
         assertOnRoute { it.hasRoute<CheckRegion>() && it.parent!!.hasRoute<CheckGraph>() }
         composeRule.onNodeWithText(str(R.string.step_region)).assertIsDisplayed()
@@ -119,9 +119,6 @@ class AppNavHostTest {
 
         composeRule.onNodeWithText(str(R.string.check_camera_title)).assertIsDisplayed()
         assertOnRoute { it.hasRoute<CheckCamera>() }
-        clickNext()
-        composeRule.onNodeWithText(str(R.string.check_result_title)).assertIsDisplayed()
-        assertOnRoute { it.hasRoute<CheckResult>() }
     }
 
     @Test
@@ -272,7 +269,9 @@ class AppNavHostTest {
     fun doneRemovesWholeCheckGraphFromBackStack() {
         toSkinArea()
         chooseAndNext(R.string.skin_area_normal)
-        clickNext()
+        // Foto und Bildprüfung überspringen: hier zählt nur, was „Fertig“ vom Back-Stack entfernt.
+        composeRule.runOnUiThread { navController.navigate(CheckResult) }
+        composeRule.waitForIdle()
         composeRule.onNodeWithText(str(R.string.action_done)).performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithText(str(R.string.home_title)).assertIsDisplayed()

@@ -8,11 +8,13 @@ import de.thm.mse.wise2627.skinsentry.domain.SkinType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.io.File
 
 /**
- * Eingaben des Prüfablaufs (Region, Alter, Hauttyp, Hautbereich). Wird über
+ * Eingaben des Prüfablaufs (Region, Alter, Hauttyp, Hautbereich, Foto). Wird über
  * [checkFlowViewModel] am Back-Stack-Eintrag von [CheckGraph] gehalten, lebt also über alle
- * Schritte hinweg und endet mit dem Graphen. Nichts wird gespeichert. Das Foto kommt mit #18/#19.
+ * Schritte hinweg und endet mit dem Graphen. Nichts wird dauerhaft gespeichert; das Foto liegt nur
+ * im Cache und wird mit dem Graphen gelöscht.
  */
 class CheckFlowViewModel : ViewModel() {
 
@@ -32,4 +34,25 @@ class CheckFlowViewModel : ViewModel() {
     fun selectAge(value: AgeGroup) { _age.value = value }
     fun selectSkinType(value: SkinType) { _skinType.value = value }
     fun selectSkinArea(value: SkinArea) { _skinArea.value = value }
+
+    private val _capturedPhoto = MutableStateFlow<File?>(null)
+
+    val capturedPhoto: StateFlow<File?> = _capturedPhoto.asStateFlow()
+
+    fun setCapturedPhoto(file: File) {
+        val previousPhoto = _capturedPhoto.value
+
+        _capturedPhoto.value = file
+
+        if (previousPhoto != null && previousPhoto != file) {
+            previousPhoto.delete()
+        }
+    }
+
+    override fun onCleared() {
+        _capturedPhoto.value?.delete()
+        _capturedPhoto.value = null
+
+        super.onCleared()
+    }
 }
