@@ -1,17 +1,39 @@
 package de.thm.mse.wise2627.skinsentry.ui.navigation
 
 import androidx.lifecycle.ViewModel
+import de.thm.mse.wise2627.skinsentry.domain.AgeGroup
+import de.thm.mse.wise2627.skinsentry.domain.BodyRegion
+import de.thm.mse.wise2627.skinsentry.domain.SkinArea
+import de.thm.mse.wise2627.skinsentry.domain.SkinType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
 
 /**
- * Gerüst für die Eingaben des Prüfablaufs (Region, Alter, Hauttyp, Foto). Wird über
+ * Eingaben des Prüfablaufs (Region, Alter, Hauttyp, Hautbereich, Foto). Wird über
  * [checkFlowViewModel] am Back-Stack-Eintrag von [CheckGraph] gehalten, lebt also über alle
- * Schritte hinweg und endet mit dem Graphen. Felder kommen mit #18/#19/#23.
+ * Schritte hinweg und endet mit dem Graphen. Nichts wird dauerhaft gespeichert; das Foto liegt nur
+ * im Cache und wird mit dem Graphen gelöscht.
  */
 class CheckFlowViewModel : ViewModel() {
+
+    private val _region = MutableStateFlow<BodyRegion?>(null)
+    val region: StateFlow<BodyRegion?> = _region.asStateFlow()
+
+    private val _age = MutableStateFlow<AgeGroup?>(null)
+    val age: StateFlow<AgeGroup?> = _age.asStateFlow()
+
+    private val _skinType = MutableStateFlow<SkinType?>(null)
+    val skinType: StateFlow<SkinType?> = _skinType.asStateFlow()
+
+    private val _skinArea = MutableStateFlow<SkinArea?>(null)
+    val skinArea: StateFlow<SkinArea?> = _skinArea.asStateFlow()
+
+    fun selectRegion(value: BodyRegion) { _region.value = value }
+    fun selectAge(value: AgeGroup) { _age.value = value }
+    fun selectSkinType(value: SkinType) { _skinType.value = value }
+    fun selectSkinArea(value: SkinArea) { _skinArea.value = value }
 
     private val _capturedPhoto = MutableStateFlow<File?>(null)
 
