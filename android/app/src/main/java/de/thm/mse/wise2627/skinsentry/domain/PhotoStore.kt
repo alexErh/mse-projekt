@@ -10,4 +10,7 @@ interface PhotoStore {
 
     /** Datei zu einem von [save] gelieferten Pfad. */
     fun file(path: String): File
+
+    /** Entfernt die Datei zu [path]; fehlt sie bereits, passiert nichts. */
+    suspend fun delete(path: String)
 }
