@@ -117,4 +117,27 @@
     <!-- Hinweise -->
     <string name="screening_privacy">Dein Foto wird lokal auf deinem Gerät verarbeitet.</string>
     <string name="screening_disclaimer">Diese Prüfung ist keine medizinische Diagnose. Sie kann Hautkrebs nicht ausschließen. Hole bei neuen, sich verändernden, blutenden oder schmerzhaften Hautstellen ärztlichen Rat ein.</string>
+
+    <!-- Arztverweis (#17) -->
+    <string name="excluded_heading">Bitte lass die Stelle ärztlich abklären</string>
+    <string name="excluded_advice_title">Was du jetzt tun kannst</string>
+    <string name="excluded_note">Die App hat die Stelle nicht beurteilt. Dieser Hinweis ist keine Diagnose und sagt nicht, ob die Stelle harmlos oder auffällig ist.</string>
+    <string name="excluded_under_18_title">Du bist unter 18</string>
+    <string name="excluded_under_18_reason">Die App ist nur für Erwachsene gedacht. Deshalb gibt sie hier keine Einschätzung ab.</string>
+    <string name="excluded_under_18_advice">Zeig die Stelle deinen Eltern oder einer anderen erwachsenen Vertrauensperson und lasst sie gemeinsam ärztlich abklären, zum Beispiel in der Kinder- oder Hausarztpraxis.</string>
+    <string name="excluded_skin_type_title">Die App unterstützt Hauttyp V und VI noch nicht</string>
+    <string name="excluded_skin_type_reason">Für diese Hauttypen kann die App noch keine verlässliche Einschätzung geben. Die Grenze liegt an der App, nicht an deiner Haut.</string>
+    <string name="excluded_skin_type_advice">Lass die Stelle in einer Hautarztpraxis abklären. Dort kann sie unabhängig vom Hauttyp untersucht werden.</string>
+    <string name="excluded_mucosa_title">Die Stelle liegt auf Schleimhaut</string>
+    <string name="excluded_mucosa_reason">Die App ist nur für normale Haut ausgelegt. Stellen im Mund oder Genitalbereich kann sie nicht einschätzen.</string>
+    <string name="excluded_mucosa_advice">Lass die Stelle ärztlich abklären. Je nach Ort hilft dir eine Hautarzt-, Zahnarzt-, Frauenarzt- oder Urologiepraxis weiter.</string>
+    <string name="excluded_nail_title">Die Stelle liegt an einem Nagel</string>
+    <string name="excluded_nail_reason">Die App ist nur für normale Haut ausgelegt. Veränderungen an oder unter Nägeln kann sie nicht einschätzen.</string>
+    <string name="excluded_nail_advice">Lass den Nagel in einer Hautarztpraxis abklären. Entferne vorher Nagellack oder künstliche Nägel, damit er gut zu sehen ist.</string>
+    <string name="excluded_open_wound_title">Die Stelle ist eine offene Wunde</string>
+    <string name="excluded_open_wound_reason">Bei offenen Wunden ist die Haut nicht gut genug zu erkennen. Deshalb gibt die App hier keine Einschätzung ab.</string>
+    <string name="excluded_open_wound_advice">Lass die Wunde ärztlich abklären, zum Beispiel in deiner Hausarzt- oder Hautarztpraxis. Warte nicht ab, wenn sie stark blutet, sich entzündet oder nicht heilt.</string>
+    <string name="excluded_covered_title">Die Stelle ist verdeckt</string>
+    <string name="excluded_covered_reason">Haare oder ein Tattoo verdecken die Stelle. Auf einem Foto wäre sie nicht vollständig zu erkennen.</string>
+    <string name="excluded_covered_advice">Lass die Stelle in einer Hautarztpraxis abklären. Dort kann sie aus der Nähe untersucht werden. Sag dazu, wo genau sie liegt.</string>
 </resources>
