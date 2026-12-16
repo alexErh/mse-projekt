@@ -1,6 +1,7 @@
 package de.thm.mse.wise2627.skinsentry.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -122,6 +123,9 @@ fun AppNavHost(
                 )
             }
             composable<CheckExcluded> { entry ->
+                val viewModel = checkFlowViewModel(navController, entry)
+                // Nach der Rückkehr von der Kamera kann schon ein Foto vorliegen.
+                LaunchedEffect(viewModel) { viewModel.discardPhoto() }
                 ExcludedScreen(
                     reason = entry.toRoute<CheckExcluded>().reason,
                     onBack = { entry.ifResumed { navController.popBackStack() } },

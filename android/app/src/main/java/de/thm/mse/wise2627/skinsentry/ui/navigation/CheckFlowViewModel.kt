@@ -14,7 +14,7 @@ import java.io.File
  * Eingaben des Prüfablaufs (Region, Alter, Hauttyp, Hautbereich, Foto). Wird über
  * [checkFlowViewModel] am Back-Stack-Eintrag von [CheckGraph] gehalten, lebt also über alle
  * Schritte hinweg und endet mit dem Graphen. Nichts wird dauerhaft gespeichert; das Foto liegt nur
- * im Cache und wird mit dem Graphen gelöscht.
+ * im Cache und wird beim Arztverweis, spätestens aber mit dem Graphen gelöscht.
  */
 class CheckFlowViewModel : ViewModel() {
 
@@ -49,10 +49,13 @@ class CheckFlowViewModel : ViewModel() {
         }
     }
 
-    override fun onCleared() {
+    fun discardPhoto() {
         _capturedPhoto.value?.delete()
         _capturedPhoto.value = null
+    }
 
+    override fun onCleared() {
+        discardPhoto()
         super.onCleared()
     }
 }

@@ -2,6 +2,7 @@ package de.thm.mse.wise2627.skinsentry
 
 import android.app.Application
 import de.thm.mse.wise2627.skinsentry.data.FilePhotoStore
+import de.thm.mse.wise2627.skinsentry.data.PhotoCache
 import de.thm.mse.wise2627.skinsentry.data.RoomSkinSpotRepository
 import de.thm.mse.wise2627.skinsentry.data.SkinSentryDatabase
 import de.thm.mse.wise2627.skinsentry.domain.SaveNewSkinSpot
@@ -19,5 +20,14 @@ class SkinSentryApplication : Application() {
 
     val saveNewSkinSpot: SaveNewSkinSpot by lazy {
         SaveNewSkinSpot(skinSpotRepository, FilePhotoStore(filesDir))
+    }
+
+    /**
+     * Entfernt Fotos, die nach dem Beenden der App mitten im Prüfablauf liegen geblieben sind.
+     * Bewusst synchron, damit kein neu aufgenommenes Foto getroffen wird.
+     */
+    override fun onCreate() {
+        super.onCreate()
+        PhotoCache.clear(cacheDir)
     }
 }
