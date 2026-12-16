@@ -35,6 +35,8 @@ import de.thm.mse.wise2627.skinsentry.ui.placeholder.PlaceholderScreen
 import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotDialog
 import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotUiState
 import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotViewModel
+import de.thm.mse.wise2627.skinsentry.ui.spots.SkinSpotsScreen
+import de.thm.mse.wise2627.skinsentry.ui.spots.SkinSpotsViewModel
 
 /**
  * ViewModel des Prüfablaufs auf Ebene des [CheckGraph]: in jedem Schritt aufrufbar, dieselbe
@@ -73,6 +75,7 @@ fun AppNavHost(
                         navController.navigate(CheckGraph) { launchSingleTop = true }
                     }
                 },
+                onOpenSkinSpots = { entry.ifResumed { navController.navigate(SkinSpots) } },
             )
         }
         navigation<CheckGraph>(startDestination = CheckRegion) {
@@ -219,8 +222,13 @@ fun AppNavHost(
                 }
             }
         }
-        composable<SkinSpots> {
-            PlaceholderScreen(title = stringResource(R.string.skin_spots_title))
+        composable<SkinSpots> { entry ->
+            val viewModel = viewModel { SkinSpotsViewModel(skinSpotRepository) }
+            val uiState by viewModel.uiState.collectAsState()
+            SkinSpotsScreen(
+                uiState = uiState,
+                onBack = { entry.ifResumed { navController.popBackStack() } },
+            )
         }
     }
 }

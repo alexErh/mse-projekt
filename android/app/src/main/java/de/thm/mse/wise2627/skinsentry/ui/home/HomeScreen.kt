@@ -18,6 +18,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -38,13 +39,14 @@ private val HorizontalPadding = 20.dp
 private val VerticalPadding = 24.dp
 
 /**
- * Startseite (M1): statisch, ohne Laden/Fehler. [onStartCheck] startet den Prüfablauf
- * (Navigation in AppNavHost).
+ * Startseite (M1): statisch, ohne Laden/Fehler. [onStartCheck] startet den Prüfablauf,
+ * [onOpenSkinSpots] öffnet die gespeicherten Hautstellen (Navigation in AppNavHost).
  */
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
     onStartCheck: () -> Unit = {},
+    onOpenSkinSpots: () -> Unit = {},
 ) {
     Scaffold(
         modifier = modifier,
@@ -83,6 +85,19 @@ fun HomeScreen(
                         .heightIn(min = VerticalPadding),
                 )
                 StartCheckButton(onClick = onStartCheck)
+                Spacer(Modifier.height(12.dp))
+                OutlinedButton(
+                    onClick = onOpenSkinSpots,
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 56.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.home_skin_spots),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                }
             }
         }
     }

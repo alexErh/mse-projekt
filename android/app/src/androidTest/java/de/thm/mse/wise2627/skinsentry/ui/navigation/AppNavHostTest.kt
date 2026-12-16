@@ -370,13 +370,12 @@ class AppNavHostTest {
     }
 
     @Test
-    fun skinSpotsRouteIsPlaceholderWithoutBackArrowAndButton() {
-        composeRule.runOnUiThread { navController.navigate(SkinSpots) }
+    fun skinSpotsOpenFromHomeAndBackArrowReturns() {
+        composeRule.onNodeWithText(str(R.string.home_skin_spots)).performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText(str(R.string.skin_spots_title)).assertIsDisplayed()
-        composeRule.onNodeWithText(str(R.string.placeholder_body)).assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(str(R.string.action_back)).assertDoesNotExist()
-        composeRule.onNodeWithText(str(R.string.action_next)).assertDoesNotExist()
-        composeRule.onNodeWithText(str(R.string.action_done)).assertDoesNotExist()
+        assertOnRoute { it.hasRoute<SkinSpots>() }
+        composeRule.onNodeWithContentDescription(str(R.string.action_back)).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText(str(R.string.home_title)).assertIsDisplayed()
     }
 }

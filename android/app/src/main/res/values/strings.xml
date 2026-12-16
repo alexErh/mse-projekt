@@ -3,6 +3,7 @@
     <string name="home_title">Willkommen</string>
     <string name="home_subtitle">Wie geht es deiner Haut heute?</string>
     <string name="home_start_check">Hautstelle prüfen</string>
+    <string name="home_skin_spots">Meine Hautstellen</string>
     <string name="check_eligibility_title">Eignung prüfen</string>
     <string name="check_region_title">Körperstelle wählen</string>
     <string name="check_excluded_title">Ärztliche Abklärung</string>
@@ -150,4 +151,8 @@
     <string name="save_spot_name_hint">Zum Beispiel „Leberfleck am Gürtel“</string>
     <string name="save_spot_saving">Wird gespeichert …</string>
     <string name="save_spot_error">Die Hautstelle konnte nicht gespeichert werden. Bitte versuche es erneut.</string>
+
+    <!-- Hautstellen-Liste (#23) -->
+    <string name="skin_spots_empty">Du hast noch keine Hautstelle gespeichert. Nach einer Prüfung kannst du die Stelle hier ablegen.</string>
+    <string name="skin_spots_created">Gespeichert am %1$s</string>
 </resources>
