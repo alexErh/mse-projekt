@@ -231,6 +231,39 @@ class AppNavHostTest {
     }
 
     @Test
+    fun backGestureOnExcludedNeverReachesPhotoOrResult() {
+        toSkinArea()
+        chooseAndNext(R.string.skin_area_nail)
+        back()
+        assertOnRoute { it.hasRoute<CheckSkinArea>() }
+        assertNoPhotoOrResultOnBackStack()
+        composeRule.onNodeWithText(str(R.string.skin_area_nail)).assertIsSelected()
+    }
+
+    @Test
+    fun backArrowAndHomeButtonOnExcludedLeaveNoPhotoOrResult() {
+        toAge()
+        chooseAndNext(R.string.age_under_18)
+        assertNoPhotoOrResultOnBackStack()
+        composeRule.onNodeWithContentDescription(str(R.string.action_back)).performClick()
+        composeRule.waitForIdle()
+        assertOnRoute { it.hasRoute<CheckAge>() }
+        assertNoPhotoOrResultOnBackStack()
+        clickNext()
+        composeRule.onNodeWithText(str(R.string.action_back_home)).performClick()
+        composeRule.waitForIdle()
+        assertNoPhotoOrResultOnBackStack()
+        back()
+        assertNoPhotoOrResultOnBackStack()
+    }
+
+    private fun assertNoPhotoOrResultOnBackStack() {
+        assertEquals(0, countOnBackStack<CheckCamera>())
+        assertEquals(0, countOnBackStack<CheckQuality>())
+        assertEquals(0, countOnBackStack<CheckResult>())
+    }
+
+    @Test
     fun excludedBackToHomeRemovesWholeCheckGraph() {
         toAge()
         chooseAndNext(R.string.age_under_18)
@@ -250,6 +283,7 @@ class AppNavHostTest {
             assertFalse(entries.any { it.destination.hasRoute<CheckSkinArea>() })
             assertFalse(entries.any { it.destination.hasRoute<CheckExcluded>() })
             assertFalse(entries.any { it.destination.hasRoute<CheckCamera>() })
+            assertFalse(entries.any { it.destination.hasRoute<CheckQuality>() })
             assertFalse(entries.any { it.destination.hasRoute<CheckResult>() })
         }
     }

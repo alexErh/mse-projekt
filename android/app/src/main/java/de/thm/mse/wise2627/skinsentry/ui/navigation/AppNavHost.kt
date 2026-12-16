@@ -12,6 +12,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckScreen
@@ -19,6 +20,7 @@ import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.domain.EligibilityRules
 import de.thm.mse.wise2627.skinsentry.ui.camera.CameraScreen
 import de.thm.mse.wise2627.skinsentry.ui.check.AgeStep
+import de.thm.mse.wise2627.skinsentry.ui.check.ExcludedScreen
 import de.thm.mse.wise2627.skinsentry.ui.check.RegionStep
 import de.thm.mse.wise2627.skinsentry.ui.check.SkinAreaStep
 import de.thm.mse.wise2627.skinsentry.ui.check.SkinTypeStep
@@ -116,12 +118,10 @@ fun AppNavHost(
                 )
             }
             composable<CheckExcluded> { entry ->
-                // Der Grund (entry.toRoute<CheckExcluded>().reason) steht für #17 bereit.
-                PlaceholderScreen(
-                    title = stringResource(R.string.check_excluded_title),
+                ExcludedScreen(
+                    reason = entry.toRoute<CheckExcluded>().reason,
                     onBack = { entry.ifResumed { navController.popBackStack() } },
-                    actionLabel = stringResource(R.string.action_back_home),
-                    onAction = {
+                    onBackHome = {
                         entry.ifResumed {
                             navController.popBackStack(route = CheckGraph, inclusive = true)
                         }
