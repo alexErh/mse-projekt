@@ -18,6 +18,7 @@ import androidx.navigation.toRoute
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import de.thm.mse.wise2627.skinsentry.R
+import de.thm.mse.wise2627.skinsentry.SkinSentryApplication
 import de.thm.mse.wise2627.skinsentry.domain.ExclusionReason
 import de.thm.mse.wise2627.skinsentry.ui.theme.SkinSentryTheme
 import org.junit.Assert.assertEquals
@@ -40,9 +41,16 @@ class AppNavHostTest {
 
     @Before
     fun setUp() {
+        val app = context.applicationContext as SkinSentryApplication
         composeRule.setContent {
             navController = rememberNavController()
-            SkinSentryTheme { AppNavHost(navController = navController) }
+            SkinSentryTheme {
+                AppNavHost(
+                    skinSpotRepository = app.skinSpotRepository,
+                    saveNewSkinSpot = app.saveNewSkinSpot,
+                    navController = navController,
+                )
+            }
         }
     }
 
