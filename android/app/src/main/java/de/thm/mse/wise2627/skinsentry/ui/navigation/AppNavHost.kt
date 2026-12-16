@@ -16,6 +16,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckScreen
 import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.domain.EligibilityRules
@@ -29,6 +32,9 @@ import de.thm.mse.wise2627.skinsentry.ui.check.SkinAreaStep
 import de.thm.mse.wise2627.skinsentry.ui.check.SkinTypeStep
 import de.thm.mse.wise2627.skinsentry.ui.home.HomeScreen
 import de.thm.mse.wise2627.skinsentry.ui.placeholder.PlaceholderScreen
+import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotDialog
+import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotUiState
+import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotViewModel
 
 /**
  * ViewModel des Prüfablaufs auf Ebene des [CheckGraph]: in jedem Schritt aufrufbar, dieselbe
@@ -177,20 +183,76 @@ fun AppNavHost(
                 )
             }
             composable<CheckResult> { entry ->
+                val viewModel = checkFlowViewModel(navController, entry)
+                val riskLevel by viewModel.riskLevel.collectAsState()
+                var showSaveDialog by rememberSaveable { mutableStateOf(false) }
+                val canSave = riskLevel != null
+
+                // Platzhalter bis #18; ohne Einstufung gibt es nichts zu speichern.
                 PlaceholderScreen(
                     title = stringResource(R.string.check_result_title),
                     onBack = { entry.ifResumed { navController.popBackStack() } },
-                    actionLabel = stringResource(R.string.action_done),
+                    actionLabel = stringResource(
+                        if (canSave) R.string.action_save else R.string.action_done,
+                    ),
                     onAction = {
                         entry.ifResumed {
-                            navController.popBackStack(route = CheckGraph, inclusive = true)
+                            if (canSave) {
+                                showSaveDialog = true
+                            } else {
+                                navController.popBackStack(route = CheckGraph, inclusive = true)
+                            }
                         }
                     },
                 )
+                if (showSaveDialog) {
+                    SaveSpotDialogHost(
+                        checkFlow = viewModel,
+                        saveNewSkinSpot = saveNewSkinSpot,
+                        onDismiss = { showSaveDialog = false },
+                        onSaved = {
+                            navController.navigate(SkinSpots) {
+                                popUpTo<CheckGraph> { inclusive = true }
+                            }
+                        },
+                    )
+                }
             }
         }
         composable<SkinSpots> {
             PlaceholderScreen(title = stringResource(R.string.skin_spots_title))
         }
     }
+}
+
+/**
+ * Verbindet den Speicherdialog mit den Eingaben des Prüfablaufs. Fehlen Eingaben, etwa nach einem
+ * Neustart der App, erscheint er nicht.
+ */
+@Composable
+private fun SaveSpotDialogHost(
+    checkFlow: CheckFlowViewModel,
+    saveNewSkinSpot: SaveNewSkinSpot,
+    onDismiss: () -> Unit,
+    onSaved: () -> Unit,
+) {
+    val viewModel = viewModel { SaveSpotViewModel(saveNewSkinSpot) }
+    val state by viewModel.uiState.collectAsState()
+    LaunchedEffect(state) { if (state == SaveSpotUiState.SAVED) onSaved() }
+
+    val region = checkFlow.region.collectAsState().value ?: return
+    val riskLevel = checkFlow.riskLevel.collectAsState().value ?: return
+    val photo = checkFlow.capturedPhoto.collectAsState().value ?: return
+    val takenAt = checkFlow.capturedAt ?: return
+    if (state == SaveSpotUiState.SAVED) return
+
+    SaveSpotDialog(
+        initialRegion = region,
+        state = state,
+        onSave = { chosen, name -> viewModel.save(chosen, name, riskLevel, photo, takenAt) },
+        onDismiss = {
+            viewModel.clearError()
+            onDismiss()
+        },
+    )
 }
