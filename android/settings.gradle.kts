@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Skin Sentry"
 include(":app")
+include(":lint-rules")

@@ -1,3 +1,143 @@
 <resources>
-    <string name="app_name">Skin Sentry</string>
+    <string name="app_name">SkinSentry</string>
+    <string name="home_title">Willkommen</string>
+    <string name="home_subtitle">Wie geht es deiner Haut heute?</string>
+    <string name="home_start_check">Hautstelle prüfen</string>
+    <string name="check_eligibility_title">Eignung prüfen</string>
+    <string name="check_region_title">Körperstelle wählen</string>
+    <string name="check_excluded_title">Ärztliche Abklärung</string>
+    <string name="check_camera_title">Foto aufnehmen</string>
+    <string name="check_result_title">Ergebnis</string>
+    <string name="skin_spots_title">Meine Hautstellen</string>
+    <string name="placeholder_body">Diese Seite ist noch in Arbeit.</string>
+    <string name="action_next">Weiter</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_back_home">Zurück zur Startseite</string>
+
+    <string name="step_region">Schritt 1 von 4 · Körperstelle</string>
+    <string name="step_eligibility">Schritt 2 von 4 · Eignung</string>
+    <string name="step_eligibility_sub">Eignung · %1$d von 3</string>
+    <string name="step_eligibility_a11y">Schritt 2 von 4 · Eignung, %1$d von 3</string>
+    <string name="eligibility_info_card">Dein Foto wird auf diesem Gerät verarbeitet und nur lokal in der App gespeichert.</string>
+    <string name="eligibility_footer">Diese Prüfung ist keine ärztliche Diagnose.</string>
+
+    <string name="region_question">Wo ist die Stelle?</string>
+    <string name="region_explanation">Wähle die Körperregion aus der Liste.</string>
+    <string name="region_head_face">Kopf und Gesicht</string>
+    <string name="region_neck">Hals</string>
+    <string name="region_chest">Brust</string>
+    <string name="region_abdomen">Bauch</string>
+    <string name="region_upper_back">Oberer Rücken</string>
+    <string name="region_lower_back">Unterer Rücken</string>
+    <string name="region_buttocks">Gesäß</string>
+    <string name="region_left_upper_arm">Linker Oberarm</string>
+    <string name="region_right_upper_arm">Rechter Oberarm</string>
+    <string name="region_left_forearm">Linker Unterarm</string>
+    <string name="region_right_forearm">Rechter Unterarm</string>
+    <string name="region_left_hand">Linke Hand</string>
+    <string name="region_right_hand">Rechte Hand</string>
+    <string name="region_left_thigh">Linker Oberschenkel</string>
+    <string name="region_right_thigh">Rechter Oberschenkel</string>
+    <string name="region_left_lower_leg">Linker Unterschenkel</string>
+    <string name="region_right_lower_leg">Rechter Unterschenkel</string>
+    <string name="region_left_foot">Linker Fuß</string>
+    <string name="region_right_foot">Rechter Fuß</string>
+
+    <string name="age_question">Wie alt bist du?</string>
+    <string name="age_explanation">Die Einschätzung ist nur für Erwachsene gedacht.</string>
+    <string name="age_adult">18 oder älter</string>
+    <string name="age_under_18">Unter 18</string>
+
+    <string name="skin_type_question">Welcher Hauttyp passt zu dir?</string>
+    <string name="skin_type_explanation">Wähle den Hautton, der am ehesten passt. Wenn du unsicher bist, frag eine Ärztin oder einen Arzt.</string>
+    <string name="skin_type_1">I · Sehr hell</string>
+    <string name="skin_type_2">II · Hell</string>
+    <string name="skin_type_3">III · Mittel</string>
+    <string name="skin_type_4">IV · Oliv</string>
+    <string name="skin_type_5">V · Braun</string>
+    <string name="skin_type_6">VI · Dunkelbraun</string>
+    <string name="skin_type_unsupported">Wird nicht unterstützt</string>
+
+    <string name="skin_area_question">Ist die Stelle auf normaler, gut sichtbarer Haut?</string>
+    <string name="skin_area_explanation">Die Einschätzung funktioniert nur auf normaler Haut.</string>
+    <string name="skin_area_normal">Ja, normale, gut sichtbare Haut</string>
+    <string name="skin_area_mucosa">Nein, Schleimhaut (z. B. Mund oder Genitalbereich)</string>
+    <string name="skin_area_nail">Nein, Nagel</string>
+    <string name="skin_area_open_wound">Nein, offene Wunde</string>
+    <string name="skin_area_covered">Nein, von Haaren oder einem Tattoo verdeckt</string>
+    <string name="skin_area_footer">Neue, veränderte, blutende oder schmerzende Stellen gehören ärztlich abgeklärt – unabhängig vom Ergebnis.</string>
+
+    <!-- Kamera -->
+    <string name="camera_permission_title">Kameraberechtigung erforderlich</string>
+    <string name="camera_permission_explanation">SkinSentry benötigt Zugriff auf die Kamera, um deine Hautstelle zu fotografieren.</string>
+    <string name="camera_permission_request">Kamerazugriff erlauben</string>
+    <string name="camera_permission_denied">Der Kamerazugriff wurde nicht erlaubt. Du kannst die Berechtigung in den App-Einstellungen erteilen.</string>
+    <string name="camera_open_settings">App-Einstellungen öffnen</string>
+    <string name="camera_unavailable">Auf diesem Gerät ist keine geeignete Kamera verfügbar.</string>
+    <string name="camera_capture">Foto aufnehmen</string>
+    <string name="camera_capture_error">Das Foto konnte nicht aufgenommen werden. Bitte versuche es erneut.</string>
+
+    <!-- Kamerahinweise -->
+    <string name="camera_capture_hint">Zum Aufnehmen den Auslöser antippen</string>
+    <string name="camera_positioning_guide">Der Kreis dient nur als Positionierungshilfe</string>
+    <string name="camera_instruction">Halte das Gerät ruhig und achte auf eine gleichmäßige Beleuchtung. Tippe auf den Auslöser, um ein Foto aufzunehmen.</string>
+
+    <!-- Kamerasteuerung -->
+    <string name="camera_flash_on">Blitz einschalten</string>
+    <string name="camera_flash_off">Blitz ausschalten</string>
+    <string name="camera_switch">Kamera wechseln</string>
+
+    <!-- Qualitätsprüfung -->
+    <string name="check_quality_title">Fotoqualität prüfen</string>
+    <string name="quality_check_loading">Die Fotoqualität wird geprüft …</string>
+    <string name="quality_check_success_title">Fotoqualität ausreichend</string>
+    <string name="quality_check_success_description">Dein Foto hat die Qualitätsprüfung bestanden.</string>
+    <string name="quality_check_blurry_title">Das Foto ist unscharf</string>
+    <string name="quality_check_blurry_description">Halte das Gerät ruhig und achte darauf, dass die Hautstelle scharf abgebildet ist.</string>
+    <string name="quality_check_dark_title">Das Foto ist zu dunkel</string>
+    <string name="quality_check_dark_description">Sorge für eine bessere und gleichmäßige Beleuchtung.</string>
+    <string name="quality_check_bright_title">Das Foto ist zu hell</string>
+    <string name="quality_check_bright_description">Vermeide direktes Licht und starke Reflexionen auf der Haut.</string>
+    <string name="quality_check_error_title">Foto konnte nicht geprüft werden</string>
+    <string name="quality_check_error_description">Bitte nimm ein neues Foto auf.</string>
+    <string name="quality_check_retry">Erneut versuchen</string>
+
+    <!-- Screening -->
+    <string name="screening_title">Foto wird geprüft</string>
+    <string name="screening_headline">Wir schauen genauer hin</string>
+    <string name="screening_description">Bitte lass die App geöffnet. Dies dauert normalerweise nur wenige Augenblicke.</string>
+
+    <!-- Screening-Schritte -->
+    <string name="screening_quality_pending">Schärfe und Belichtung prüfen</string>
+    <string name="screening_quality_checked">Schärfe und Belichtung geprüft</string>
+    <string name="screening_features">Sichtbare Merkmale prüfen</string>
+    <string name="screening_guidance">Empfehlung vorbereiten</string>
+
+    <!-- Hinweise -->
+    <string name="screening_privacy">Dein Foto wird lokal auf deinem Gerät verarbeitet.</string>
+    <string name="screening_disclaimer">Diese Prüfung ist keine medizinische Diagnose. Sie kann Hautkrebs nicht ausschließen. Hole bei neuen, sich verändernden, blutenden oder schmerzhaften Hautstellen ärztlichen Rat ein.</string>
+
+    <!-- Arztverweis (#17) -->
+    <string name="excluded_heading">Bitte lass die Stelle ärztlich abklären</string>
+    <string name="excluded_advice_title">Was du jetzt tun kannst</string>
+    <string name="excluded_note">Die App hat die Stelle nicht beurteilt. Dieser Hinweis ist keine Diagnose und sagt nicht, ob die Stelle harmlos oder auffällig ist.</string>
+    <string name="excluded_under_18_title">Du bist unter 18</string>
+    <string name="excluded_under_18_reason">Die App ist nur für Erwachsene gedacht. Deshalb gibt sie hier keine Einschätzung ab.</string>
+    <string name="excluded_under_18_advice">Zeig die Stelle deinen Eltern oder einer anderen erwachsenen Vertrauensperson und lasst sie gemeinsam ärztlich abklären, zum Beispiel in der Kinder- oder Hausarztpraxis.</string>
+    <string name="excluded_skin_type_title">Die App unterstützt Hauttyp V und VI noch nicht</string>
+    <string name="excluded_skin_type_reason">Für diese Hauttypen kann die App noch keine verlässliche Einschätzung geben. Die Grenze liegt an der App, nicht an deiner Haut.</string>
+    <string name="excluded_skin_type_advice">Lass die Stelle in einer Hautarztpraxis abklären. Dort kann sie unabhängig vom Hauttyp untersucht werden.</string>
+    <string name="excluded_mucosa_title">Die Stelle liegt auf Schleimhaut</string>
+    <string name="excluded_mucosa_reason">Die App ist nur für normale Haut ausgelegt. Stellen im Mund oder Genitalbereich kann sie nicht einschätzen.</string>
+    <string name="excluded_mucosa_advice">Lass die Stelle ärztlich abklären. Je nach Ort hilft dir eine Hautarzt-, Zahnarzt-, Frauenarzt- oder Urologiepraxis weiter.</string>
+    <string name="excluded_nail_title">Die Stelle liegt an einem Nagel</string>
+    <string name="excluded_nail_reason">Die App ist nur für normale Haut ausgelegt. Veränderungen an oder unter Nägeln kann sie nicht einschätzen.</string>
+    <string name="excluded_nail_advice">Lass den Nagel in einer Hautarztpraxis abklären. Entferne vorher Nagellack oder künstliche Nägel, damit er gut zu sehen ist.</string>
+    <string name="excluded_open_wound_title">Die Stelle ist eine offene Wunde</string>
+    <string name="excluded_open_wound_reason">Bei offenen Wunden ist die Haut nicht gut genug zu erkennen. Deshalb gibt die App hier keine Einschätzung ab.</string>
+    <string name="excluded_open_wound_advice">Lass die Wunde ärztlich abklären, zum Beispiel in deiner Hausarzt- oder Hautarztpraxis. Warte nicht ab, wenn sie stark blutet, sich entzündet oder nicht heilt.</string>
+    <string name="excluded_covered_title">Die Stelle ist verdeckt</string>
+    <string name="excluded_covered_reason">Haare oder ein Tattoo verdecken die Stelle. Auf einem Foto wäre sie nicht vollständig zu erkennen.</string>
+    <string name="excluded_covered_advice">Lass die Stelle in einer Hautarztpraxis abklären. Dort kann sie aus der Nähe untersucht werden. Sag dazu, wo genau sie liegt.</string>
 </resources>
