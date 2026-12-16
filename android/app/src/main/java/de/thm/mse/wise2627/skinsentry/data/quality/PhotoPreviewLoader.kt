@@ -7,6 +7,7 @@ import android.graphics.Matrix
 //noinspection ExifInterface
 import android.media.ExifInterface
 import java.io.File
+import java.io.IOException
 
 /**
  * Lädt eine verkleinerte, aufrecht stehende Vorschau aus dem App-Cache. Die Kamera speichert die
@@ -37,8 +38,13 @@ object PhotoPreviewLoader {
     }
 
     private fun Bitmap.upright(file: File): Bitmap {
-        val orientation = ExifInterface(file.absolutePath)
-            .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+        val orientation = try {
+            ExifInterface(file.absolutePath)
+                .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+        } catch (_: IOException) {
+            // Das Foto kann beim Verlassen des Ablaufs während des Ladens gelöscht werden.
+            return this
+        }
         val matrix = Matrix()
         when (orientation) {
             ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f)

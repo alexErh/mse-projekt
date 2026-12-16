@@ -48,6 +48,18 @@ class PhotoPreviewLoaderTest {
         assertPreview(ExifInterface.ORIENTATION_FLIP_HORIZONTAL, 80, 40, markerX = 70, markerY = 10)
 
     @Test
+    fun verticallyMirroredPhotoIsFlippedBack() =
+        assertPreview(ExifInterface.ORIENTATION_FLIP_VERTICAL, 80, 40, markerX = 10, markerY = 30)
+
+    @Test
+    fun transposedPhotoIsCorrected() =
+        assertPreview(ExifInterface.ORIENTATION_TRANSPOSE, 40, 80, markerX = 10, markerY = 10)
+
+    @Test
+    fun transversePhotoIsCorrected() =
+        assertPreview(ExifInterface.ORIENTATION_TRANSVERSE, 40, 80, markerX = 30, markerY = 70)
+
+    @Test
     fun invalidFileHasNoPreview() {
         file.writeText("kein Bild")
         assertNull(PhotoPreviewLoader.load(file))
