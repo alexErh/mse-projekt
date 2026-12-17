@@ -13,7 +13,7 @@ import de.thm.mse.wise2627.skinsentry.domain.SkinType
 import de.thm.mse.wise2627.skinsentry.ui.navigation.CheckFlowViewModel
 
 @StringRes
-private fun BodyRegion.label(): Int = when (this) {
+fun BodyRegion.label(): Int = when (this) {
     BodyRegion.HEAD_FACE -> R.string.region_head_face
     BodyRegion.NECK -> R.string.region_neck
     BodyRegion.CHEST -> R.string.region_chest

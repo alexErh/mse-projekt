@@ -72,8 +72,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import de.thm.mse.wise2627.skinsentry.R
+import de.thm.mse.wise2627.skinsentry.data.PhotoCache
 import java.io.File
-import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -307,10 +307,7 @@ fun CameraScreen(
 
                                     isCapturing = true
 
-                                    val photoFile = File(
-                                        context.cacheDir,
-                                        "skinsentry_${UUID.randomUUID()}.jpg",
-                                    )
+                                    val photoFile = PhotoCache.newFile(context.cacheDir)
 
                                     Log.i(
                                         "SkinSentryQualityTiming",

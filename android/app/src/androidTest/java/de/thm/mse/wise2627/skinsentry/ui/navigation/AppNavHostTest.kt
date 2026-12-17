@@ -18,6 +18,7 @@ import androidx.navigation.toRoute
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import de.thm.mse.wise2627.skinsentry.R
+import de.thm.mse.wise2627.skinsentry.SkinSentryApplication
 import de.thm.mse.wise2627.skinsentry.domain.ExclusionReason
 import de.thm.mse.wise2627.skinsentry.ui.theme.SkinSentryTheme
 import org.junit.Assert.assertEquals
@@ -40,9 +41,16 @@ class AppNavHostTest {
 
     @Before
     fun setUp() {
+        val app = context.applicationContext as SkinSentryApplication
         composeRule.setContent {
             navController = rememberNavController()
-            SkinSentryTheme { AppNavHost(navController = navController) }
+            SkinSentryTheme {
+                AppNavHost(
+                    skinSpotRepository = app.skinSpotRepository,
+                    saveNewSkinSpot = app.saveNewSkinSpot,
+                    navController = navController,
+                )
+            }
         }
     }
 
@@ -363,13 +371,12 @@ class AppNavHostTest {
     }
 
     @Test
-    fun skinSpotsRouteIsPlaceholderWithoutBackArrowAndButton() {
-        composeRule.runOnUiThread { navController.navigate(SkinSpots) }
+    fun skinSpotsOpenFromHomeAndBackArrowReturns() {
+        composeRule.onNodeWithText(str(R.string.home_skin_spots)).performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithText(str(R.string.skin_spots_title)).assertIsDisplayed()
-        composeRule.onNodeWithText(str(R.string.placeholder_body)).assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(str(R.string.action_back)).assertDoesNotExist()
-        composeRule.onNodeWithText(str(R.string.action_next)).assertDoesNotExist()
-        composeRule.onNodeWithText(str(R.string.action_done)).assertDoesNotExist()
+        assertOnRoute { it.hasRoute<SkinSpots>() }
+        composeRule.onNodeWithContentDescription(str(R.string.action_back)).performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText(str(R.string.home_title)).assertIsDisplayed()
     }
 }

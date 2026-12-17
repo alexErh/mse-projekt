@@ -31,6 +31,10 @@ class FilePhotoStore(
 
     override fun file(path: String): File = File(filesDir, path)
 
+    override suspend fun delete(path: String) {
+        withContext(dispatcher) { file(path).delete() }
+    }
+
     companion object {
         const val DIRECTORY = "photos"
     }
