@@ -1,5 +1,6 @@
 package de.thm.mse.wise2627.skinsentry.domain
 
+import de.thm.mse.wise2627.skinsentry.data.DummyRiskClassifier
 import java.io.File
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals

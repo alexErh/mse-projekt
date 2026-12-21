@@ -19,12 +19,14 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.SkinSentryApplication
+import de.thm.mse.wise2627.skinsentry.data.DummyRiskClassifier
 import de.thm.mse.wise2627.skinsentry.data.FilePhotoStore
 import de.thm.mse.wise2627.skinsentry.data.PhotoCache
 import de.thm.mse.wise2627.skinsentry.data.RoomSkinSpotRepository
 import de.thm.mse.wise2627.skinsentry.data.SkinSentryDatabase
 import de.thm.mse.wise2627.skinsentry.domain.BodyRegion
 import de.thm.mse.wise2627.skinsentry.domain.Capture
+import de.thm.mse.wise2627.skinsentry.domain.RiskAssessor
 import de.thm.mse.wise2627.skinsentry.domain.RiskLevel
 import de.thm.mse.wise2627.skinsentry.domain.SaveNewSkinSpot
 import de.thm.mse.wise2627.skinsentry.domain.SkinSpot
@@ -90,6 +92,7 @@ class SaveSpotFlowTest {
                 AppNavHost(
                     skinSpotRepository = repository,
                     saveNewSkinSpot = SaveNewSkinSpot(repository, FilePhotoStore(filesDir)),
+                    riskAssessor = RiskAssessor(DummyRiskClassifier()),
                     navController = navController,
                 )
             }

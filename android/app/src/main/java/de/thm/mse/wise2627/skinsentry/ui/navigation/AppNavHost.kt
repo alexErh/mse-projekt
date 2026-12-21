@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckScreen
 import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.domain.EligibilityRules
+import de.thm.mse.wise2627.skinsentry.domain.RiskAssessor
 import de.thm.mse.wise2627.skinsentry.domain.SaveNewSkinSpot
 import de.thm.mse.wise2627.skinsentry.domain.SkinSpotRepository
 import de.thm.mse.wise2627.skinsentry.ui.camera.CameraScreen
@@ -64,6 +65,7 @@ private fun NavBackStackEntry.ifResumed(block: () -> Unit) {
 fun AppNavHost(
     skinSpotRepository: SkinSpotRepository,
     saveNewSkinSpot: SaveNewSkinSpot,
+    riskAssessor: RiskAssessor,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
