@@ -41,6 +41,10 @@ android {
     buildFeatures {
         compose = true
     }
+    // Die Testfotos der Bildprüfung dienen auch den Ende-zu-Ende-Tests als Aufnahme.
+    sourceSets.getByName("androidTest") {
+        assets.srcDir("src/test/resources")
+    }
 }
 
 dependencies {
