@@ -182,18 +182,17 @@ fun AppNavHost(
                 val assessmentViewModel = viewModel { RiskAssessmentViewModel(riskAssessor) }
                 val assessment by assessmentViewModel.uiState.collectAsState()
 
-                LaunchedEffect(quality) {
-                    val photo = capturedPhoto
-                    if ((quality as? QualityCheckUiState.Checked)?.result != ImageQualityResult.OK) {
-                        return@LaunchedEffect
-                    }
+                // Nur ein Foto, das die Qualitätsprüfung bestanden hat, wird eingestuft.
+                fun startAssessment() {
+                    if ((quality as? QualityCheckUiState.Checked)?.result != ImageQualityResult.OK) return
                     assessmentViewModel.assess(
-                        age = checkFlowViewModel.age.value ?: return@LaunchedEffect,
-                        skinType = checkFlowViewModel.skinType.value ?: return@LaunchedEffect,
-                        skinArea = checkFlowViewModel.skinArea.value ?: return@LaunchedEffect,
-                        photo = photo ?: return@LaunchedEffect,
+                        age = checkFlowViewModel.age.value ?: return,
+                        skinType = checkFlowViewModel.skinType.value ?: return,
+                        skinArea = checkFlowViewModel.skinArea.value ?: return,
+                        photo = capturedPhoto ?: return,
                     )
                 }
+                LaunchedEffect(quality) { startAssessment() }
 
                 // Nicht über ifResumed: Die Stufe kann schon vor dem Ende des Seitenwechsels vorliegen.
                 LaunchedEffect(assessment) {
@@ -222,6 +221,7 @@ fun AppNavHost(
                         }
                     },
                     assessment = assessment,
+                    onRetryAssessment = { entry.ifResumed { startAssessment() } },
                     qualityViewModel = qualityViewModel,
                 )
             }

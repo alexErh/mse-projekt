@@ -61,7 +61,8 @@ import java.io.File
 
 /**
  * Prüfseite: erst Schärfe und Belichtung, dann die Einstufung. [assessment] liefert der Aufrufer,
- * der sie nach bestandener Qualitätsprüfung startet und zum Ergebnis wechselt.
+ * der sie nach bestandener Qualitätsprüfung startet und zum Ergebnis wechselt. [onRetry] führt
+ * zurück zur Kamera, [onRetryAssessment] wiederholt nur die Einstufung desselben Fotos.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,6 +70,7 @@ fun QualityCheckScreen(
     photoFile: File?,
     onRetry: () -> Unit,
     assessment: RiskAssessmentUiState,
+    onRetryAssessment: () -> Unit,
     qualityViewModel: QualityCheckViewModel = viewModel(),
 ) {
     val uiState by qualityViewModel.uiState.collectAsState()
@@ -169,6 +171,7 @@ fun QualityCheckScreen(
                 uiState = uiState,
                 assessment = assessment,
                 onRetry = onRetry,
+                onRetryAssessment = onRetryAssessment,
             )
 
             Text(
@@ -272,6 +275,7 @@ private fun ScreeningStepsCard(
     uiState: QualityCheckUiState,
     assessment: RiskAssessmentUiState,
     onRetry: () -> Unit,
+    onRetryAssessment: () -> Unit,
 ) {
     val assessed = assessment is RiskAssessmentUiState.Assessed
 
@@ -327,15 +331,24 @@ private fun ScreeningStepsCard(
                 }
             }
 
-            // Schritt 2: KI-Klassifikation (#24)
-            ScreeningStep(
-                title = stringResource(R.string.screening_features),
-                status = when {
-                    assessment == RiskAssessmentUiState.Running -> ScreeningStepStatus.LOADING
-                    assessed -> ScreeningStepStatus.COMPLETED
-                    else -> ScreeningStepStatus.PENDING
-                },
-            )
+            // Schritt 2: KI-Klassifikation (#24); ein Fehler zeigt nie eine Stufe.
+            if (assessment == RiskAssessmentUiState.Failed) {
+                ScreeningStep(
+                    title = stringResource(R.string.screening_features_failed_title),
+                    description = stringResource(R.string.screening_features_failed_description),
+                    status = ScreeningStepStatus.FAILED,
+                    onRetry = onRetryAssessment,
+                )
+            } else {
+                ScreeningStep(
+                    title = stringResource(R.string.screening_features),
+                    status = when {
+                        assessment == RiskAssessmentUiState.Running -> ScreeningStepStatus.LOADING
+                        assessed -> ScreeningStepStatus.COMPLETED
+                        else -> ScreeningStepStatus.PENDING
+                    },
+                )
+            }
 
             // Schritt 3: Handlungsempfehlung; mit der Stufe steht sie fest.
             ScreeningStep(
