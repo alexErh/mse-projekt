@@ -3,6 +3,8 @@ package de.thm.mse.wise2627.skinsentry.data
 import de.thm.mse.wise2627.skinsentry.domain.ClassificationResult
 import de.thm.mse.wise2627.skinsentry.domain.RiskLevel
 import java.io.File
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -29,6 +31,12 @@ class DummyRiskClassifierTest {
     fun deliversFailure() = runTest {
         val classifier = DummyRiskClassifier(ClassificationResult.Failed)
         assertEquals(ClassificationResult.Failed, classifier.classify(image))
+    }
+
+    @Test
+    fun waitsForGivenDuration() = runTest {
+        DummyRiskClassifier(duration = 2.seconds).classify(image)
+        assertEquals(2_000, currentTime)
     }
 
     @Test

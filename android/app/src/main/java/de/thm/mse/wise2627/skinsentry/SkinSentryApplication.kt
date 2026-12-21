@@ -9,6 +9,7 @@ import de.thm.mse.wise2627.skinsentry.data.SkinSentryDatabase
 import de.thm.mse.wise2627.skinsentry.domain.RiskAssessor
 import de.thm.mse.wise2627.skinsentry.domain.SaveNewSkinSpot
 import de.thm.mse.wise2627.skinsentry.domain.SkinSpotRepository
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Erzeugt die Datenschicht einmal je App-Prozess. Nur hier werden die Implementierungen gewählt;
@@ -21,7 +22,9 @@ class SkinSentryApplication : Application() {
     }
 
     /** Bis zum echten Modell (M3) mit dem Dummy. */
-    val riskAssessor: RiskAssessor by lazy { RiskAssessor(DummyRiskClassifier()) }
+    val riskAssessor: RiskAssessor by lazy {
+        RiskAssessor(DummyRiskClassifier(duration = 2.seconds))
+    }
 
     val saveNewSkinSpot: SaveNewSkinSpot by lazy {
         SaveNewSkinSpot(skinSpotRepository, FilePhotoStore(filesDir))

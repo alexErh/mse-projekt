@@ -19,7 +19,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import de.thm.mse.wise2627.skinsentry.domain.quality.ImageQualityResult
 import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckScreen
+import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckUiState
+import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckViewModel
+import de.thm.mse.wise2627.skinsentry.ui.quality.RiskAssessmentUiState
+import de.thm.mse.wise2627.skinsentry.ui.quality.RiskAssessmentViewModel
 import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.domain.EligibilityRules
 import de.thm.mse.wise2627.skinsentry.domain.RiskAssessor
@@ -172,6 +177,42 @@ fun AppNavHost(
             composable<CheckQuality> { entry ->
                 val checkFlowViewModel = checkFlowViewModel(navController, entry)
                 val capturedPhoto by checkFlowViewModel.capturedPhoto.collectAsState()
+                val qualityViewModel: QualityCheckViewModel = viewModel()
+                val quality by qualityViewModel.uiState.collectAsState()
+                val assessmentViewModel = viewModel { RiskAssessmentViewModel(riskAssessor) }
+                val assessment by assessmentViewModel.uiState.collectAsState()
+
+                LaunchedEffect(quality) {
+                    val photo = capturedPhoto
+                    if ((quality as? QualityCheckUiState.Checked)?.result != ImageQualityResult.OK) {
+                        return@LaunchedEffect
+                    }
+                    assessmentViewModel.assess(
+                        age = checkFlowViewModel.age.value ?: return@LaunchedEffect,
+                        skinType = checkFlowViewModel.skinType.value ?: return@LaunchedEffect,
+                        skinArea = checkFlowViewModel.skinArea.value ?: return@LaunchedEffect,
+                        photo = photo ?: return@LaunchedEffect,
+                    )
+                }
+
+                // Nicht über ifResumed: Die Stufe kann schon vor dem Ende des Seitenwechsels vorliegen.
+                LaunchedEffect(assessment) {
+                    if (navController.currentBackStackEntry != entry) return@LaunchedEffect
+                    when (val state = assessment) {
+                        is RiskAssessmentUiState.Assessed -> {
+                            checkFlowViewModel.setRiskLevel(state.level)
+                            // Zurück vom Ergebnis führt zur Kamera, nicht erneut in die Prüfung.
+                            navController.navigate(CheckResult) {
+                                popUpTo<CheckQuality> { inclusive = true }
+                            }
+                        }
+                        is RiskAssessmentUiState.Unsuitable ->
+                            navController.navigate(CheckExcluded(state.reason)) {
+                                popUpTo<CheckQuality> { inclusive = true }
+                            }
+                        else -> Unit
+                    }
+                }
 
                 QualityCheckScreen(
                     photoFile = capturedPhoto,
@@ -180,11 +221,8 @@ fun AppNavHost(
                             navController.popBackStack()
                         }
                     },
-                    onContinue = {
-                        entry.ifResumed {
-                            navController.navigate(CheckResult)
-                        }
-                    },
+                    assessment = assessment,
+                    qualityViewModel = qualityViewModel,
                 )
             }
             composable<CheckResult> { entry ->
