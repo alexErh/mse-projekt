@@ -261,8 +261,9 @@ class AppNavHostTest {
         composeRule.onNodeWithText(str(R.string.action_back_home)).performClick()
         composeRule.waitForIdle()
         assertNoPhotoOrResultOnBackStack()
-        back()
-        assertNoPhotoOrResultOnBackStack()
+        // Kein weiteres Zurück: Es beendet die App und lässt auf API 33 den Renderer abstürzen.
+        assertOnRoute { it.hasRoute<Home>() }
+        assertCheckGraphGone()
     }
 
     private fun assertNoPhotoOrResultOnBackStack() {

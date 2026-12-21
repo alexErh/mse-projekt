@@ -1,7 +1,6 @@
 package de.thm.mse.wise2627.skinsentry.ui.quality
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.runtime.withFrameNanos
@@ -54,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.thm.mse.wise2627.skinsentry.R
+import de.thm.mse.wise2627.skinsentry.data.quality.PhotoPreviewLoader
 import de.thm.mse.wise2627.skinsentry.domain.quality.ImageQualityResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -211,7 +211,7 @@ private fun ScreeningPhotoPreview(
         value = null
 
         value = withContext(Dispatchers.IO) {
-            photoFile?.let { loadPreviewBitmap(it) }
+            photoFile?.let { PhotoPreviewLoader.load(it) }
         }
     }
 
@@ -545,44 +545,4 @@ private fun ScreeningStatusIcon(
             }
         }
     }
-}
-
-/**
- * Lädt eine verkleinerte Vorschau aus dem App-Cache.
- * Das Originalfoto bleibt unverändert.
- */
-private fun loadPreviewBitmap(file: File): Bitmap? {
-    val bounds = BitmapFactory.Options().apply {
-        inJustDecodeBounds = true
-    }
-
-    BitmapFactory.decodeFile(
-        file.absolutePath,
-        bounds,
-    )
-
-    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
-        return null
-    }
-
-    val longestSide = maxOf(
-        bounds.outWidth,
-        bounds.outHeight,
-    )
-
-    var sampleSize = 1
-
-    while (longestSide / sampleSize > 512) {
-        sampleSize *= 2
-    }
-
-    val options = BitmapFactory.Options().apply {
-        inSampleSize = sampleSize
-        inPreferredConfig = Bitmap.Config.ARGB_8888
-    }
-
-    return BitmapFactory.decodeFile(
-        file.absolutePath,
-        options,
-    )
 }
