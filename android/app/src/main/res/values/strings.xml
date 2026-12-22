@@ -3,6 +3,7 @@
     <string name="home_title">Willkommen</string>
     <string name="home_subtitle">Wie geht es deiner Haut heute?</string>
     <string name="home_start_check">Hautstelle prüfen</string>
+    <string name="home_skin_spots">Meine Hautstellen</string>
     <string name="check_eligibility_title">Eignung prüfen</string>
     <string name="check_region_title">Körperstelle wählen</string>
     <string name="check_excluded_title">Ärztliche Abklärung</string>
@@ -13,6 +14,8 @@
     <string name="action_next">Weiter</string>
     <string name="action_done">Fertig</string>
     <string name="action_back">Zurück</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_cancel">Abbrechen</string>
     <string name="action_back_home">Zurück zur Startseite</string>
 
     <string name="step_region">Schritt 1 von 4 · Körperstelle</string>
@@ -140,4 +143,16 @@
     <string name="excluded_covered_title">Die Stelle ist verdeckt</string>
     <string name="excluded_covered_reason">Haare oder ein Tattoo verdecken die Stelle. Auf einem Foto wäre sie nicht vollständig zu erkennen.</string>
     <string name="excluded_covered_advice">Lass die Stelle in einer Hautarztpraxis abklären. Dort kann sie aus der Nähe untersucht werden. Sag dazu, wo genau sie liegt.</string>
+
+    <!-- Hautstelle speichern (#23) -->
+    <string name="save_spot_title">Hautstelle speichern</string>
+    <string name="save_spot_region">Körperregion</string>
+    <string name="save_spot_name">Name (optional)</string>
+    <string name="save_spot_name_hint">Zum Beispiel „Leberfleck am Gürtel“</string>
+    <string name="save_spot_saving">Wird gespeichert …</string>
+    <string name="save_spot_error">Die Hautstelle konnte nicht gespeichert werden. Bitte versuche es erneut.</string>
+
+    <!-- Hautstellen-Liste (#23) -->
+    <string name="skin_spots_empty">Du hast noch keine Hautstelle gespeichert. Nach einer Prüfung kannst du die Stelle hier ablegen.</string>
+    <string name="skin_spots_created">Gespeichert am %1$s</string>
 </resources>

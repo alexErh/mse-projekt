@@ -18,9 +18,13 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT),
         )
+        val app = application as SkinSentryApplication
         setContent {
             SkinSentryTheme {
-                AppNavHost()
+                AppNavHost(
+                    skinSpotRepository = app.skinSpotRepository,
+                    saveNewSkinSpot = app.saveNewSkinSpot,
+                )
             }
         }
     }

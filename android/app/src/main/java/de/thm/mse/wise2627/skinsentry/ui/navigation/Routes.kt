@@ -39,6 +39,6 @@ data object CheckQuality
 @Serializable
 data object CheckResult
 
-/** Nur als Route vorhanden; Einstieg über die Oberfläche folgt mit #23 bzw. M3. */
+/** Gespeicherte Hautstellen; erreichbar von der Startseite und nach dem Speichern. */
 @Serializable
 data object SkinSpots
