@@ -170,7 +170,8 @@ class SaveSpotFlowTest {
         launchApp()
         toResult()
         openDialog()
-        composeRule.onNodeWithText(str(R.string.region_chest)).assertIsDisplayed()
+        composeRule.onNode(hasText(str(R.string.region_chest)) and hasAnyAncestor(isDialog()))
+            .assertIsDisplayed()
         composeRule.onNode(hasSetTextAction() and hasText(str(R.string.save_spot_name)))
             .performTextInput("Leberfleck")
         confirmDialog()
@@ -197,7 +198,8 @@ class SaveSpotFlowTest {
         launchApp()
         toResult()
         openDialog()
-        click(R.string.region_chest)
+        composeRule.onNode(hasText(str(R.string.region_chest)) and hasAnyAncestor(isDialog()))
+            .performClick()
         composeRule.onNodeWithText(str(R.string.region_neck)).performClick()
         confirmDialog()
         waitForText(R.string.skin_spots_title)
@@ -217,6 +219,19 @@ class SaveSpotFlowTest {
 
         repeat(3) { back() } // Ergebnis, Alter, Region
         composeRule.onNodeWithText(str(R.string.home_title)).assertIsDisplayed()
+        assertNothingLeft()
+    }
+
+    @Test
+    fun finishingWithoutSavingGoesHomeAndLeavesNothing() {
+        launchApp()
+        toResult()
+        click(R.string.action_finish_without_saving)
+
+        composeRule.onNodeWithText(str(R.string.home_title)).assertIsDisplayed()
+        composeRule.runOnUiThread {
+            assertFalse(navController.currentBackStack.value.any { it.destination.hasRoute<CheckGraph>() })
+        }
         assertNothingLeft()
     }
 
