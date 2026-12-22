@@ -27,21 +27,24 @@ Siehe [`android/README.md`](android/README.md).
 
 ## Git-Workflow
 
-Die Entwicklung erfolgt in separaten Branches.
+Integrationsbranch ist `develop`; `main` enthält nur freigegebene Stände.
 
-Für neue Funktionen:
+Jedes Issue wird in einem eigenen Branch von `develop` umgesetzt, benannt mit Issue-Nummer und Kurzname:
 
-```bash
-git checkout -b feature/<kurze-beschreibung>
-```
-
-Für Fehlerbehebungen:
+- neue Funktionen: `feature/<issue-nr>-<kurzname>`, z. B. `feature/19-kamera`
+- Fehlerbehebungen: `fix/<issue-nr>-<kurzname>`, z. B. `fix/21-kamera-berechtigung`
 
 ```bash
-git checkout -b fix/<kurze-beschreibung>
+git checkout develop
+git pull
+git checkout -b feature/19-kamera
 ```
 
-Änderungen werden anschließend über einen Pull Request nach `main` integriert.
+Änderungen werden über einen Pull Request nach `develop` integriert und erst nach grüner CI gemergt. Ein Release erfolgt per Pull Request von `develop` nach `main`; Pull Requests nach `main` sind nur von `develop` erlaubt (geprüft durch `.github/workflows/main-guard.yml`).
+
+Abhängigkeiten zwischen Issues stehen als „Blocked by“ unter „Relationships“. Ein Issue darf beginnen, sobald alle Issues, von denen es abhängt, nach `develop` gemergt sind (Board-Spalte „Merged“). Die Markierung „Blocked“ bei GitHub verschwindet erst, wenn die Issues mit dem Release geschlossen werden.
+
+Befehle im Detail: [`android/README.md`](android/README.md#git-workflow).
 
 ## Continuous Integration
 
@@ -51,7 +54,7 @@ GitHub Actions prüft automatisch:
 - die Unit-Tests
 - Android Lint
 
-Die CI-Pipeline wird bei Pushes auf `feature/**`, `fix/**` und `main` sowie bei Pull Requests nach `main` ausgeführt.
+Die CI-Pipeline wird bei Pushes auf `feature/**`, `fix/**`, `develop` und `main` sowie bei Pull Requests nach `develop` und `main` ausgeführt.
 
 ## Team
 
