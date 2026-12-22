@@ -155,4 +155,23 @@
     <!-- Hautstellen-Liste (#23) -->
     <string name="skin_spots_empty">Du hast noch keine Hautstelle gespeichert. Nach einer Prüfung kannst du die Stelle hier ablegen.</string>
     <string name="skin_spots_created">Gespeichert am %1$s</string>
+    <!-- Ergebnisseite -->
+    <string name="result_taken_at">%1$s · %2$s</string>
+    <string name="result_photo_description">Foto der Hautstelle</string>
+    <string name="result_low_title">Niedriges Risiko</string>
+    <string name="result_low_text">Auf diesem Foto wurden keine auffälligen Merkmale erkannt. Das heißt nicht, dass die Stelle sicher harmlos ist.</string>
+    <string name="result_low_advice_title">Behalte die Stelle im Blick</string>
+    <string name="result_low_advice">Prüfe die Stelle in 3 Monaten erneut und achte bis dahin auf Veränderungen.</string>
+    <string name="result_medium_title">Mittleres Risiko</string>
+    <string name="result_medium_text">Einige Merkmale sollten genauer angeschaut werden.</string>
+    <string name="result_medium_advice_title">Lass die Stelle zeitnah abklären</string>
+    <string name="result_medium_advice">Vereinbare zeitnah einen Termin in einer Hautarzt- oder Hausarztpraxis. Warte nicht auf die nächste Prüfung, wenn sich die Stelle verändert oder schmerzt.</string>
+    <string name="result_high_title">Hohes Risiko</string>
+    <string name="result_high_text">Auf diesem Foto wurden auffällige Merkmale erkannt.</string>
+    <string name="result_high_advice_title">Lass die Stelle dringend abklären</string>
+    <string name="result_high_advice">Wende dich bitte dringend an eine Hautarztpraxis oder deine Hausarztpraxis. Ein hohes Risiko bedeutet nicht, dass du Hautkrebs hast.</string>
+    <string name="result_none_title">Keine Einstufung vorhanden</string>
+    <string name="result_none_text">Für dieses Foto liegt keine Einstufung vor. Die Stelle wurde nicht beurteilt.</string>
+    <string name="result_disclaimer">Diese Einschätzung ist keine Diagnose und ersetzt keinen ärztlichen Rat. Sie kann Hautkrebs nicht ausschließen. Lass neue, veränderte, blutende oder schmerzende Stellen immer ärztlich abklären.</string>
+    <string name="action_finish_without_saving">Ohne Speichern beenden</string>
 </resources>

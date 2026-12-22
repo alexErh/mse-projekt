@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
@@ -20,7 +19,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckScreen
-import de.thm.mse.wise2627.skinsentry.R
 import de.thm.mse.wise2627.skinsentry.domain.EligibilityRules
 import de.thm.mse.wise2627.skinsentry.domain.SaveNewSkinSpot
 import de.thm.mse.wise2627.skinsentry.domain.SkinSpotRepository
@@ -31,7 +29,7 @@ import de.thm.mse.wise2627.skinsentry.ui.check.RegionStep
 import de.thm.mse.wise2627.skinsentry.ui.check.SkinAreaStep
 import de.thm.mse.wise2627.skinsentry.ui.check.SkinTypeStep
 import de.thm.mse.wise2627.skinsentry.ui.home.HomeScreen
-import de.thm.mse.wise2627.skinsentry.ui.placeholder.PlaceholderScreen
+import de.thm.mse.wise2627.skinsentry.ui.result.ResultScreen
 import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotDialog
 import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotUiState
 import de.thm.mse.wise2627.skinsentry.ui.save.SaveSpotViewModel
@@ -191,20 +189,29 @@ fun AppNavHost(
                 var showSaveDialog by rememberSaveable { mutableStateOf(false) }
                 val canSave = riskLevel != null
 
-                // Platzhalter bis #18; ohne Einstufung gibt es nichts zu speichern.
-                PlaceholderScreen(
-                    title = stringResource(R.string.check_result_title),
+                val region by viewModel.region.collectAsState()
+                val photo by viewModel.capturedPhoto.collectAsState()
+
+                // Ohne Einstufung gibt es nichts zu speichern.
+                ResultScreen(
+                    riskLevel = riskLevel,
+                    region = region,
+                    takenAt = viewModel.capturedAt,
+                    photoFile = photo,
                     onBack = { entry.ifResumed { navController.popBackStack() } },
-                    actionLabel = stringResource(
-                        if (canSave) R.string.action_save else R.string.action_done,
-                    ),
-                    onAction = {
+                    onPrimary = {
                         entry.ifResumed {
                             if (canSave) {
                                 showSaveDialog = true
                             } else {
                                 navController.popBackStack(route = CheckGraph, inclusive = true)
                             }
+                        }
+                    },
+                    onFinishWithoutSaving = {
+                        entry.ifResumed {
+                            // Das Cache-Foto löscht CheckFlowViewModel.onCleared mit dem Graphen.
+                            navController.popBackStack(route = CheckGraph, inclusive = true)
                         }
                     },
                 )
