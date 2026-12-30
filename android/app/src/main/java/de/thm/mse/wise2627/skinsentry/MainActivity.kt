@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
                 AppNavHost(
                     skinSpotRepository = app.skinSpotRepository,
                     saveNewSkinSpot = app.saveNewSkinSpot,
+                    riskAssessor = app.riskAssessor,
                 )
             }
         }

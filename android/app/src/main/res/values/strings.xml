@@ -116,6 +116,8 @@
     <string name="screening_quality_checked">Schärfe und Belichtung geprüft</string>
     <string name="screening_features">Sichtbare Merkmale prüfen</string>
     <string name="screening_guidance">Empfehlung vorbereiten</string>
+    <string name="screening_features_failed_title">Die Stelle konnte nicht eingeschätzt werden</string>
+    <string name="screening_features_failed_description">Das sagt nichts über die Stelle aus. Versuche es erneut oder nimm ein neues Foto auf.</string>
 
     <!-- Hinweise -->
     <string name="screening_privacy">Dein Foto wird lokal auf deinem Gerät verarbeitet.</string>

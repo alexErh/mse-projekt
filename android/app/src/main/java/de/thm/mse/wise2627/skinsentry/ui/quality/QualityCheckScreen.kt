@@ -59,12 +59,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
+/**
+ * Prüfseite: erst Schärfe und Belichtung, dann die Einstufung. [assessment] liefert der Aufrufer,
+ * der sie nach bestandener Qualitätsprüfung startet und zum Ergebnis wechselt. [onRetry] führt
+ * zurück zur Kamera, [onRetryAssessment] wiederholt nur die Einstufung desselben Fotos.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QualityCheckScreen(
     photoFile: File?,
     onRetry: () -> Unit,
-    onContinue: () -> Unit,
+    assessment: RiskAssessmentUiState,
+    onRetryAssessment: () -> Unit,
     qualityViewModel: QualityCheckViewModel = viewModel(),
 ) {
     val uiState by qualityViewModel.uiState.collectAsState()
@@ -93,10 +99,6 @@ fun QualityCheckScreen(
             )
         }
     }
-
-    val accepted =
-        (uiState as? QualityCheckUiState.Checked)?.result ==
-                ImageQualityResult.OK
 
     Scaffold(
         topBar = {
@@ -167,17 +169,10 @@ fun QualityCheckScreen(
 
             ScreeningStepsCard(
                 uiState = uiState,
+                assessment = assessment,
                 onRetry = onRetry,
+                onRetryAssessment = onRetryAssessment,
             )
-
-            // Temporärer Übergang, bis die Klassifikation integriert ist.
-            if (accepted) {
-                TextButton(onClick = onContinue) {
-                    Text(
-                        text = stringResource(R.string.action_next),
-                    )
-                }
-            }
 
             Text(
                 text = stringResource(R.string.screening_privacy),
@@ -278,8 +273,12 @@ private fun ScreeningPhotoPreview(
 @Composable
 private fun ScreeningStepsCard(
     uiState: QualityCheckUiState,
+    assessment: RiskAssessmentUiState,
     onRetry: () -> Unit,
+    onRetryAssessment: () -> Unit,
 ) {
+    val assessed = assessment is RiskAssessmentUiState.Assessed
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -332,16 +331,29 @@ private fun ScreeningStepsCard(
                 }
             }
 
-            // Schritt 2: KI-Klassifikation
-            ScreeningStep(
-                title = stringResource(R.string.screening_features),
-                status = ScreeningStepStatus.PENDING,
-            )
+            // Schritt 2: KI-Klassifikation (#24); ein Fehler zeigt nie eine Stufe.
+            if (assessment == RiskAssessmentUiState.Failed) {
+                ScreeningStep(
+                    title = stringResource(R.string.screening_features_failed_title),
+                    description = stringResource(R.string.screening_features_failed_description),
+                    status = ScreeningStepStatus.FAILED,
+                    onRetry = onRetryAssessment,
+                )
+            } else {
+                ScreeningStep(
+                    title = stringResource(R.string.screening_features),
+                    status = when {
+                        assessment == RiskAssessmentUiState.Running -> ScreeningStepStatus.LOADING
+                        assessed -> ScreeningStepStatus.COMPLETED
+                        else -> ScreeningStepStatus.PENDING
+                    },
+                )
+            }
 
-            // Schritt 3: Handlungsempfehlung
+            // Schritt 3: Handlungsempfehlung; mit der Stufe steht sie fest.
             ScreeningStep(
                 title = stringResource(R.string.screening_guidance),
-                status = ScreeningStepStatus.PENDING,
+                status = if (assessed) ScreeningStepStatus.COMPLETED else ScreeningStepStatus.PENDING,
             )
         }
     }

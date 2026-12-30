@@ -18,8 +18,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import de.thm.mse.wise2627.skinsentry.domain.quality.ImageQualityResult
 import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckScreen
+import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckUiState
+import de.thm.mse.wise2627.skinsentry.ui.quality.QualityCheckViewModel
+import de.thm.mse.wise2627.skinsentry.ui.quality.RiskAssessmentUiState
+import de.thm.mse.wise2627.skinsentry.ui.quality.RiskAssessmentViewModel
 import de.thm.mse.wise2627.skinsentry.domain.EligibilityRules
+import de.thm.mse.wise2627.skinsentry.domain.RiskAssessor
 import de.thm.mse.wise2627.skinsentry.domain.SaveNewSkinSpot
 import de.thm.mse.wise2627.skinsentry.domain.SkinSpotRepository
 import de.thm.mse.wise2627.skinsentry.ui.camera.CameraScreen
@@ -62,6 +68,7 @@ private fun NavBackStackEntry.ifResumed(block: () -> Unit) {
 fun AppNavHost(
     skinSpotRepository: SkinSpotRepository,
     saveNewSkinSpot: SaveNewSkinSpot,
+    riskAssessor: RiskAssessor,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
@@ -168,6 +175,41 @@ fun AppNavHost(
             composable<CheckQuality> { entry ->
                 val checkFlowViewModel = checkFlowViewModel(navController, entry)
                 val capturedPhoto by checkFlowViewModel.capturedPhoto.collectAsState()
+                val qualityViewModel: QualityCheckViewModel = viewModel()
+                val quality by qualityViewModel.uiState.collectAsState()
+                val assessmentViewModel = viewModel { RiskAssessmentViewModel(riskAssessor) }
+                val assessment by assessmentViewModel.uiState.collectAsState()
+
+                // Nur ein Foto, das die Qualitätsprüfung bestanden hat, wird eingestuft.
+                fun startAssessment() {
+                    if ((quality as? QualityCheckUiState.Checked)?.result != ImageQualityResult.OK) return
+                    assessmentViewModel.assess(
+                        age = checkFlowViewModel.age.value ?: return,
+                        skinType = checkFlowViewModel.skinType.value ?: return,
+                        skinArea = checkFlowViewModel.skinArea.value ?: return,
+                        photo = capturedPhoto ?: return,
+                    )
+                }
+                LaunchedEffect(quality) { startAssessment() }
+
+                // Nicht über ifResumed: Die Stufe kann schon vor dem Ende des Seitenwechsels vorliegen.
+                LaunchedEffect(assessment) {
+                    if (navController.currentBackStackEntry != entry) return@LaunchedEffect
+                    when (val state = assessment) {
+                        is RiskAssessmentUiState.Assessed -> {
+                            checkFlowViewModel.setRiskLevel(state.level)
+                            // Zurück vom Ergebnis führt zur Kamera, nicht erneut in die Prüfung.
+                            navController.navigate(CheckResult) {
+                                popUpTo<CheckQuality> { inclusive = true }
+                            }
+                        }
+                        is RiskAssessmentUiState.Unsuitable ->
+                            navController.navigate(CheckExcluded(state.reason)) {
+                                popUpTo<CheckQuality> { inclusive = true }
+                            }
+                        else -> Unit
+                    }
+                }
 
                 QualityCheckScreen(
                     photoFile = capturedPhoto,
@@ -176,11 +218,9 @@ fun AppNavHost(
                             navController.popBackStack()
                         }
                     },
-                    onContinue = {
-                        entry.ifResumed {
-                            navController.navigate(CheckResult)
-                        }
-                    },
+                    assessment = assessment,
+                    onRetryAssessment = { entry.ifResumed { startAssessment() } },
+                    qualityViewModel = qualityViewModel,
                 )
             }
             composable<CheckResult> { entry ->

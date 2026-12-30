@@ -48,6 +48,7 @@ class AppNavHostTest {
                 AppNavHost(
                     skinSpotRepository = app.skinSpotRepository,
                     saveNewSkinSpot = app.saveNewSkinSpot,
+                    riskAssessor = app.riskAssessor,
                     navController = navController,
                 )
             }
